@@ -62,7 +62,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(246, 244, 239, 0.94);
+      background: rgba(246, 244, 239, 0.96);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
     }
@@ -109,32 +109,51 @@
       white-space: nowrap;
     }
 
-    .slide-nav {
-      max-width: 960px;
-      margin: 14px auto 0;
-      padding: 0 16px;
+    /* Floating Pill Menu (ringan, tanpa backdrop-blur berlapis) */
+    .floating-nav-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      z-index: 60;
       display: flex;
-      gap: 8px;
+      justify-content: center;
+      padding: 0 14px;
+      pointer-events: none;
+    }
+
+    .slide-nav {
+      pointer-events: auto;
+      display: flex;
+      gap: 6px;
+      padding: 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 32px -10px rgba(22, 22, 24, 0.24), inset 0 1px 0 #fff;
       overflow-x: auto;
+      max-width: 100%;
       scrollbar-width: none;
     }
     .slide-nav::-webkit-scrollbar { display: none; }
 
     .nav-pill {
-      border: 1px solid var(--border);
-      background: var(--surface);
+      border: none;
+      background: transparent;
       color: var(--muted);
-      padding: 9px 16px;
+      padding: 9px 15px;
       border-radius: var(--radius-pill);
-      font-size: 13px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 4px 10px -6px rgba(0,0,0,0.12), inset 0 1px 0 #fff;
+      transition: background 0.16s ease, color 0.16s ease, transform 0.12s ease;
     }
-    .nav-pill.active { background: var(--text); color: #fff; border-color: var(--text); box-shadow: var(--clay-dark); }
+    .nav-pill:active { transform: scale(0.95); }
+    .nav-pill.active { background: var(--text); color: #fff; box-shadow: var(--clay-dark); }
 
-    .wrap { max-width: 960px; margin: 0 auto; padding: 16px 16px 48px; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 16px 16px 96px; }
 
     .deck {
       display: flex;
@@ -144,6 +163,7 @@
       gap: 16px;
       padding-bottom: 12px;
       scrollbar-width: none;
+      overscroll-behavior-x: contain;
     }
     .deck::-webkit-scrollbar { display: none; }
 
@@ -210,6 +230,7 @@
     .bank-number { font-family: 'Jost', sans-serif; font-size: 26px; font-weight: 700; color: var(--text); margin: 4px 0 12px; letter-spacing: 0.04em; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
 
     .mini-card {
       background: var(--surface-soft);
@@ -290,7 +311,7 @@
 
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 84px;
       left: 50%;
       transform: translateX(-50%) translateY(80px);
       background: var(--text);
@@ -322,13 +343,6 @@
     </div>
   </header>
 
-  <nav class="slide-nav" aria-label="Navigasi Bagian">
-    <button class="nav-pill active" onclick="goSlide(0)">Beranda</button>
-    <button class="nav-pill" onclick="goSlide(1)">Program</button>
-    <button class="nav-pill" onclick="goSlide(2)">Daftar Binsik</button>
-    <button class="nav-pill" onclick="goSlide(3)">Prakarsa Wear</button>
-  </nav>
-
   <main class="wrap">
     <div class="deck" id="deck">
 
@@ -347,6 +361,28 @@
             </div>
           </div>
           <div class="lottie-box" id="lottieFeature" aria-hidden="true"></div>
+        </div>
+
+        <div class="card js-reveal">
+          <span class="eyebrow">Kenapa Memilih Prakarsa Sports</span>
+          <h2 class="section-title" style="margin-bottom: 12px;">Keunggulan Binsik</h2>
+          <div class="grid-3">
+            <div class="mini-card">
+              <h3>Kurikulum Terukur</h3>
+              <p>Latihan menyesuaikan standar tes seleksi TNI, POLRI, CPNS, Taruna Nusantara, dan Kedinasan.</p>
+              <span class="tag-pill">Target Jelas</span>
+            </div>
+            <div class="mini-card">
+              <h3>Multi-Disiplin</h3>
+              <p>Menggabungkan Samapta, Renang, Atletik, dan Judo agar daya tahan serta teknik naik seimbang.</p>
+              <span class="tag-pill">Coach Bersertifikat</span>
+            </div>
+            <div class="mini-card">
+              <h3>Alur Transparan</h3>
+              <p>Kode pendaftaran, bukti transfer, dan status verifikasi tercatat rapi hingga konfirmasi admin.</p>
+              <span class="tag-pill">Terpantau</span>
+            </div>
+          </div>
         </div>
 
         <div class="card card-gold js-reveal">
@@ -571,6 +607,15 @@
     </footer>
   </main>
 
+  <div class="floating-nav-wrap">
+    <nav class="slide-nav" aria-label="Navigasi Bagian">
+      <button class="nav-pill active" onclick="goSlide(0)">Beranda</button>
+      <button class="nav-pill" onclick="goSlide(1)">Program</button>
+      <button class="nav-pill" onclick="goSlide(2)">Daftar Binsik</button>
+      <button class="nav-pill" onclick="goSlide(3)">Prakarsa Wear</button>
+    </nav>
+  </div>
+
   <div class="toast" id="toast">Tersalin!</div>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -626,22 +671,49 @@
       if (d.wa) { adminWa = d.wa; updateWaTop(); }
     }, () => {});
 
+    // Swipe terkontrol: maksimal 1 slide per gesture agar tidak kebablasan
     const deck = document.getElementById("deck");
     const pills = document.querySelectorAll(".nav-pill");
+    const totalSlides = pills.length;
+    let currentSlide = 0;
+    let touchStartX = 0;
+    let touchStartY = 0;
 
     function goSlide(idx) {
-      const slideWidth = deck.clientWidth;
-      deck.scrollTo({ left: idx * (slideWidth + 16), behavior: "smooth" });
-      pills.forEach((p, i) => p.classList.toggle("active", i === idx));
+      currentSlide = Math.max(0, Math.min(totalSlides - 1, idx));
+      const step = deck.clientWidth + 16;
+      deck.scrollTo({ left: currentSlide * step, behavior: "smooth" });
+      pills.forEach((p, i) => p.classList.toggle("active", i === currentSlide));
     }
+
+    deck.addEventListener("touchstart", (e) => {
+      if (!e.touches || !e.touches.length) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    deck.addEventListener("touchend", (e) => {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      const threshold = Math.max(64, deck.clientWidth * 0.22);
+      if (Math.abs(dx) > threshold && Math.abs(dx) > Math.abs(dy) * 1.35) {
+        if (dx < 0 && currentSlide < totalSlides - 1) goSlide(currentSlide + 1);
+        else if (dx > 0 && currentSlide > 0) goSlide(currentSlide - 1);
+        else goSlide(currentSlide);
+      } else {
+        goSlide(currentSlide);
+      }
+    }, { passive: true });
 
     let scrollTimer;
     deck.addEventListener("scroll", () => {
       clearTimeout(scrollTimer);
       scrollTimer = setTimeout(() => {
-        const idx = Math.round(deck.scrollLeft / (deck.clientWidth + 16));
+        const idx = Math.max(0, Math.min(totalSlides - 1, Math.round(deck.scrollLeft / (deck.clientWidth + 16))));
+        currentSlide = idx;
         pills.forEach((p, i) => p.classList.toggle("active", i === idx));
-      }, 60);
+      }, 90);
     }, { passive: true });
 
     function copyRek() {
@@ -655,7 +727,6 @@
       showToast(name + " dipilih");
     }
 
-    // Kompresi otomatis tetap HD (anti-lag, hanya jalan saat file dipilih)
     async function compressImageHD(file, { maxSide = 1200, quality = 0.84, minSkipBytes = 350 * 1024 } = {}) {
       if (!file || !file.type.startsWith("image/")) return file;
       if (file.size <= minSkipBytes) return file;
@@ -770,7 +841,6 @@
       showToast("Struk PNG tersimpan!");
     }
 
-    // Submit Pendaftaran Binsik -> registrations_bns (field lama tetap aman)
     document.getElementById("bnsForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("bnsSubmitBtn");
@@ -791,18 +861,12 @@
         const receiptRes = await tryUploadStorage(`uploads/bns/${code}-struk.jpg`, compressedFiles.bnsReceipt);
 
         await db.collection("registrations_bns").doc(code).set({
-          code,
-          name,
-          phone,
-          school,
-          target,
+          code, name, phone, school, target,
           packageName: pkgLabel + " (" + rupiah(amount) + ") (" + session + ")",
           amount,
           status: receiptRes.url ? "Menunggu Verifikasi Bukti" : "Menunggu Verifikasi",
-          photoUrl: photoRes.url,
-          photoStatus: photoRes.status,
-          receiptUrl: receiptRes.url,
-          receiptStatus: receiptRes.status,
+          photoUrl: photoRes.url, photoStatus: photoRes.status,
+          receiptUrl: receiptRes.url, receiptStatus: receiptRes.status,
           createdAt: Date.now()
         });
 
@@ -829,7 +893,6 @@
       }
     });
 
-    // Submit Checkout Prakarsa Wear -> orders_wr (field lama tetap aman)
     document.getElementById("wrForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("wrSubmitBtn");
@@ -849,17 +912,9 @@
         const receiptRes = await tryUploadStorage(`uploads/wr/${code}-struk.jpg`, compressedFiles.wrReceipt);
 
         await db.collection("orders_wr").doc(code).set({
-          code,
-          name,
-          phone,
-          product: productName,
-          size,
-          qty,
-          address,
-          amount,
+          code, name, phone, product: productName, size, qty, address, amount,
           status: receiptRes.url ? "Menunggu Verifikasi Bukti" : "Menunggu Pembayaran",
-          receiptUrl: receiptRes.url,
-          receiptStatus: receiptRes.status,
+          receiptUrl: receiptRes.url, receiptStatus: receiptRes.status,
           createdAt: Date.now()
         });
 
