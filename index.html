@@ -2,468 +2,848 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-site-field="title">Prakarsa Sports</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title data-site-field="title">Prakarsa Sports — Disiplin, Fisik Prima, Siap Seleksi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f1ea;
-      --card: #ffffff;
-      --text: #18181b;
-      --muted: #71717a;
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #faf8f4;
+      --text: #161618;
+      --muted: #66666e;
       --orange: #ea580c;
-      --amber: #d97706;
-      --border: #e4e4e7;
-      --shadow: 0 12px 28px rgba(24, 24, 27, 0.08);
+      --orange-dark: #c2410c;
+      --gold: #d99b1e;
+      --gold-soft: #fef7e6;
+      --border: #ebe7df;
+      --clay-shadow: 0 14px 30px -10px rgba(22, 22, 24, 0.12), inset 0 2px 0 rgba(255, 255, 255, 0.9), inset 0 -3px 0 rgba(22, 22, 24, 0.04);
+      --clay-btn: 0 8px 18px -6px rgba(234, 88, 12, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 0 rgba(0, 0, 0, 0.15);
+      --clay-dark: 0 8px 18px -6px rgba(22, 22, 24, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --radius-pill: 999px;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px 16px 48px; }
-    .wrap { max-width: 920px; margin: 0 auto; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-    .nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 18px; }
-    button, .btn-link {
-      border: 0;
-      border-radius: 13px;
-      padding: 10px 15px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Barlow Condensed', sans-serif;
+      letter-spacing: 0.02em;
+      margin: 0;
+    }
+
+    /* Sticky Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 244, 239, 0.94);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, var(--orange), #f97316);
+      color: #fff;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--clay-btn);
+      flex-shrink: 0;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 21px;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .btn-wa-top {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.12), inset 0 1px 0 #fff;
+      transition: transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-wa-top:active { transform: scale(0.96); }
+
+    /* Horizontal Slide Tabs */
+    .slide-nav {
+      max-width: 960px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .slide-nav::-webkit-scrollbar { display: none; }
+
+    .nav-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px -6px rgba(0,0,0,0.12), inset 0 1px 0 #fff;
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-pill.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+      box-shadow: var(--clay-dark);
+    }
+
+    /* Main Container */
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 16px 48px;
+    }
+
+    /* Horizontal Scroll-Snap Deck */
+    .deck {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      gap: 16px;
+      padding-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .deck::-webkit-scrollbar { display: none; }
+
+    .slide {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Clay Cards */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: var(--clay-shadow);
+    }
+
+    .card-gold {
+      background: linear-gradient(145deg, #fffdf7, var(--gold-soft));
+      border: 1px solid #f2e1b6;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-size: 40px;
+      line-height: 0.98;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 12px 20px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      background: #e4e4e7;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+
+    .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(145deg, var(--orange), #f97316);
+      color: #fff;
+      box-shadow: var(--clay-btn);
+    }
+
+    .btn-dark {
+      background: var(--text);
+      color: #fff;
+      box-shadow: var(--clay-dark);
+    }
+
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 10px -6px rgba(0,0,0,0.12), inset 0 1px 0 #fff;
+    }
+
+    /* Payment Box */
+    .bank-number {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 4px 0 12px;
+      letter-spacing: 0.03em;
+    }
+
+    /* Grid for Programs & Products */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .mini-card {
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border: 1px solid var(--border);
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.8);
+    }
+
+    .mini-card h3 {
+      font-size: 22px;
+      margin-bottom: 4px;
       color: var(--text);
     }
-    button.primary, .btn-link.primary { background: var(--orange); color: #fff; }
-    button.active { background: var(--text); color: #fff; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-    .product {
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      background: #fafaf9;
+
+    .mini-card p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
     }
-    label { display: block; font-size: 13px; font-weight: 600; margin-top: 10px; }
-    input, select {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 12px;
+
+    .tag-pill {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: #fff;
       border: 1px solid var(--border);
-      margin-top: 5px;
+      color: var(--orange);
+    }
+
+    /* Forms */
+    .section-title {
+      font-size: 30px;
+      line-height: 1.05;
+      margin-bottom: 4px;
+    }
+
+    .section-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+
+    .field {
+      margin-bottom: 13px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: 'Poppins', sans-serif;
       font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--orange);
       background: #fff;
     }
-    .bank-box {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 16px;
-      padding: 14px;
-      margin: 12px 0;
+
+    /* Result Box */
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(145deg, #fffaf5, #fff2e6);
+      border: 1px solid #f7d3b4;
     }
-    .muted { color: var(--muted); font-size: 13px; }
-    .hidden { display: none !important; }
+
+    .result-box.show { display: block; }
+
+    .result-code {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--orange-dark);
+      margin: 0;
+    }
+
+    .result-meta {
+      font-size: 13px;
+      color: var(--text);
+      margin: 4px 0 12px;
+    }
+
+    /* Shop Product Card */
+    .product-card {
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .product-price {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--orange);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 10px;
+    }
+
+    /* Toast */
     .toast {
       position: fixed;
-      left: 50%;
       bottom: 20px;
-      transform: translateX(-50%);
-      background: #18181b;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--text);
       color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 99;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      z-index: 100;
     }
-    .result-box {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 16px;
-      background: #f4f4f5;
-      border: 1px solid var(--border);
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <!-- Header / Hero -->
-    <header class="card">
-      <div class="row">
-        <div>
-          <h1 data-site-field="title" style="margin: 0 0 4px; font-size: 26px;">Prakarsa Sports</h1>
-          <div data-site-field="tagline" class="muted" style="font-size: 14px; font-weight: 600;">Disiplin, Fisik Prima, Siap Seleksi</div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#slide-home" class="brand" onclick="goSlide(0); return false;">
+        <div class="brand-badge">PS</div>
+        <div class="brand-text">
+          <strong data-site-field="brandName">Prakarsa Sports</strong>
+          <span data-site-field="tagline">Disiplin, Fisik Prima, Siap Seleksi</span>
         </div>
-        <a class="btn-link" data-site-field="waLink" href="https://wa.me/62895707361818" target="_blank" rel="noopener">Chat Admin</a>
-      </div>
-      <p data-site-field="hero" class="muted" style="margin: 12px 0 0; font-size: 14px;">
-        Pembinaan fisik Binsik, Renang, Atletik &amp; Judo.
-      </p>
+      </a>
+      <a href="#" id="topWaBtn" class="btn-wa-top" target="_blank" rel="noopener">Chat Admin</a>
+    </div>
+  </header>
 
-      <div class="nav">
-        <button class="nav-btn active" data-view="binsik" onclick="gantiHalaman('binsik')">Daftar Binsik</button>
-        <button class="nav-btn" data-view="shop" onclick="gantiHalaman('shop')">Prakarsa Wear (Shop)</button>
-      </div>
-    </header>
+  <nav class="slide-nav" aria-label="Navigasi Bagian">
+    <button class="nav-pill active" onclick="goSlide(0)">Beranda</button>
+    <button class="nav-pill" onclick="goSlide(1)">Program</button>
+    <button class="nav-pill" onclick="goSlide(2)">Daftar Binsik</button>
+    <button class="nav-pill" onclick="goSlide(3)">Prakarsa Wear</button>
+  </nav>
 
-    <!-- Pembayaran Terpusat (SeaBank) -->
-    <section class="bank-box">
-      <div class="row">
-        <div>
-          <div style="font-size: 12px; font-weight: 700; color: #92400e;">PEMBAYARAN UTAMA</div>
-          <div data-site-field="bankInfo" style="font-weight: 700; margin-top: 2px;">SeaBank a.n. Galih Prakarsa — 901401530329</div>
-        </div>
-        <button type="button" onclick="salinRekening()">Salin Rekening</button>
-      </div>
-    </section>
+  <main class="wrap">
+    <div class="deck" id="deck">
 
-    <!-- HALAMAN BINSIK -->
-    <main id="view-binsik" class="card">
-      <h2 style="margin: 0 0 6px;">Pendaftaran Binsik</h2>
-      <p class="muted" style="margin: 0 0 12px;">Isi data singkat, lalu kirim konfirmasi WA otomatis.</p>
-
-      <form id="formBinsik" onsubmit="daftarBinsik(event)">
-        <div class="grid">
-          <div>
-            <label for="bnsNama">Nama Lengkap</label>
-            <input id="bnsNama" required placeholder="Contoh: Rizky Pratama" />
-          </div>
-          <div>
-            <label for="bnsHP">Nomor WA Aktif</label>
-            <input id="bnsHP" required placeholder="08xxxxxxxxxx" />
-          </div>
-          <div>
-            <label for="bnsSekolah">Asal Sekolah / Instansi</label>
-            <input id="bnsSekolah" required placeholder="SMA / Umum" />
-          </div>
-          <div>
-            <label for="bnsTarget">Target Seleksi</label>
-            <select id="bnsTarget">
-              <option value="TNI / POLRI">TNI / POLRI</option>
-              <option value="Sekolah Kedinasan">Sekolah Kedinasan</option>
-              <option value="Umum / Kebugaran">Umum / Kebugaran</option>
-            </select>
-          </div>
-          <div>
-            <label for="bnsPaket">Paket &amp; Biaya</label>
-            <select id="bnsPaket">
-              <option value="Bulanan Reguler (Rp 400.000)" data-amount="400000">Bulanan Reguler — Rp 400.000</option>
-              <option value="Intensif Seleksi (Rp 650.000)" data-amount="650000">Intensif Seleksi — Rp 650.000</option>
-            </select>
-          </div>
-          <div>
-            <label for="bnsSesi">Pilihan Sesi</label>
-            <select id="bnsSesi">
-              <option value="Pagi (06:00 - 08:00)">Pagi (06:00 - 08:00)</option>
-              <option value="Sore (16:00 - 18:00)">Sore (16:00 - 18:00)</option>
-            </select>
+      <!-- SLIDE 1: BERANDA -->
+      <section class="slide" id="slide-home">
+        <div class="card">
+          <span class="eyebrow">Akademi Pembinaan Fisik &amp; Atletik Lampung</span>
+          <h1 class="hero-title" data-site-field="heroTitle">Siap Seleksi TNI, POLRI, CPNS &amp; Kedinasan</h1>
+          <p class="hero-sub" data-site-field="heroDesc">
+            Pembinaan fisik terstruktur mencakup Binsik, Renang, Atletik, dan Judo bersama pelatih bersertifikat nasional.
+          </p>
+          <div class="cta-row">
+            <button class="btn btn-primary" onclick="goSlide(2)">Daftar Binsik</button>
+            <button class="btn btn-dark" onclick="goSlide(3)">Prakarsa Wear (Shop)</button>
           </div>
         </div>
-        <div style="margin-top: 14px;">
-          <button type="submit" class="primary">Buat Kode &amp; Konfirmasi WA</button>
+
+        <div class="card card-gold">
+          <span class="eyebrow">Pembayaran Utama</span>
+          <div style="font-weight: 600; font-size: 14px;">SeaBank a.n. Galih Prakarsa</div>
+          <div class="bank-number" id="bankNumber">901401530329</div>
+          <button class="btn btn-soft" onclick="copyRek()">Salin Rekening</button>
         </div>
-      </form>
 
-      <div id="hasilBinsik" class="result-box hidden"></div>
-    </main>
-
-    <!-- HALAMAN SHOP -->
-    <section id="view-shop" class="card hidden">
-      <h2 style="margin: 0 0 6px;">Prakarsa Wear</h2>
-      <p class="muted" style="margin: 0 0 12px;">Pilih jersey/perlengkapan, ongkir dihitung otomatis di total akhir.</p>
-
-      <div class="grid" style="margin-bottom: 14px;">
-        <div class="product">
-          <strong>Jersey Binsik Pro</strong>
-          <div class="muted">Rp 145.000</div>
-          <label>Ukuran</label>
-          <select id="size-0"><option>M</option><option>L</option><option>XL</option></select>
-          <button type="button" class="primary" style="margin-top: 10px; width: 100%;" onclick="tambahKeranjang('Jersey Binsik Pro', 145000, 'size-0')">Tambah</button>
-        </div>
-        <div class="product">
-          <strong>Running Singlet Dryfit</strong>
-          <div class="muted">Rp 120.000</div>
-          <label>Ukuran</label>
-          <select id="size-1"><option>M</option><option>L</option><option>XL</option></select>
-          <button type="button" class="primary" style="margin-top: 10px; width: 100%;" onclick="tambahKeranjang('Running Singlet Dryfit', 120000, 'size-1')">Tambah</button>
-        </div>
-      </div>
-
-      <div id="keranjangBox" class="result-box">
-        <strong>Keranjang Kosong</strong>
-        <div class="muted">Pilih produk di atas untuk checkout.</div>
-      </div>
-
-      <form id="formShop" onsubmit="checkoutShop(event)" style="margin-top: 12px;">
-        <div class="grid">
-          <div>
-            <label for="wrNama">Nama Pembeli</label>
-            <input id="wrNama" required placeholder="Nama penerima" />
+        <div class="grid-2">
+          <div class="card mini-card">
+            <h3>Target Seleksi</h3>
+            <p>TNI, POLRI, CPNS, Taruna Nusantara, IPDN, STTD, UNHAN, STMKG, STAN &amp; Poltekip/Poltekim.</p>
+            <span class="tag-pill">Program Terukur</span>
           </div>
-          <div>
-            <label for="wrHP">Nomor WA</label>
-            <input id="wrHP" required placeholder="08xxxxxxxxxx" />
-          </div>
-          <div>
-            <label for="wrWilayah">Wilayah Pengiriman</label>
-            <select id="wrWilayah" onchange="renderKeranjang()">
-              <option value="Lampung" data-ongkir="15000">Lampung (Ongkir Rp 15.000)</option>
-              <option value="Pulau Jawa" data-ongkir="25000">Pulau Jawa (Ongkir Rp 25.000)</option>
-              <option value="Luar Jawa" data-ongkir="35000">Luar Jawa (Ongkir Rp 35.000)</option>
-            </select>
-          </div>
-          <div>
-            <label for="wrAlamat">Alamat Lengkap</label>
-            <input id="wrAlamat" required placeholder="Jalan, Desa/Kelurahan, Kecamatan, Kota" />
+          <div class="card mini-card">
+            <h3>Cabang Latihan</h3>
+            <p>Lari &amp; Samapta, Renang kecepatan/teknik, Penguatan otot (Strength), dan Judo.</p>
+            <span class="tag-pill">Coach Bersertifikat</span>
           </div>
         </div>
-        <div style="margin-top: 14px;">
-          <button type="submit" class="primary">Checkout &amp; Kirim WA</button>
+      </section>
+
+      <!-- SLIDE 2: PROGRAM -->
+      <section class="slide" id="slide-program">
+        <div class="card">
+          <span class="eyebrow">Kurikulum Latihan</span>
+          <h2 class="section-title">Program Prakarsa Sports</h2>
+          <p class="section-desc">Pilih pembinaan sesuai target seleksi atau peningkatan performa atletikmu.</p>
+          <div class="grid-2">
+            <div class="mini-card">
+              <h3>Binsik Reguler</h3>
+              <p>Persiapan tes kesamaptaan jasmani (lari, pull-up, sit-up, push-up, shuttle run) secara bertahap.</p>
+              <span class="tag-pill">Rp 400.000 / bulan</span>
+            </div>
+            <div class="mini-card">
+              <h3>Binsik Intensif</h3>
+              <p>Frekuensi latihan lebih padat + evaluasi progres rutin menjelang jadwal seleksi resmi.</p>
+              <span class="tag-pill">Rp 650.000 / bulan</span>
+            </div>
+            <div class="mini-card">
+              <h3>Renang &amp; Teknik</h3>
+              <p>Efisiensi kayuhan, pernapasan, gaya dada &amp; gaya bebas untuk tes seleksi maupun prestasi.</p>
+              <span class="tag-pill">Sesi Terjadwal</span>
+            </div>
+            <div class="mini-card">
+              <h3>Atletik &amp; Judo</h3>
+              <p>Penguatan daya tahan, kecepatan, kelincahan, dan teknik dasar hingga kompetisi.</p>
+              <span class="tag-pill">Lampung</span>
+            </div>
+          </div>
+          <div class="cta-row" style="margin-top: 16px;">
+            <button class="btn btn-primary" onclick="goSlide(2)">Lanjut Daftar Sekarang</button>
+          </div>
         </div>
-      </form>
+      </section>
 
-      <div id="hasilShop" class="result-box hidden"></div>
-    </section>
-  </div>
+      <!-- SLIDE 3: DAFTAR BINSIK -->
+      <section class="slide" id="slide-binsik">
+        <div class="card">
+          <span class="eyebrow">Formulir Online</span>
+          <h2 class="section-title">Pendaftaran Binsik</h2>
+          <p class="section-desc">Isi data singkat, kode pendaftaran tersimpan otomatis, lalu kirim konfirmasi WA.</p>
 
-  <div id="toast" class="toast hidden"></div>
+          <form id="bnsForm">
+            <div class="field">
+              <label for="bnsName">Nama Lengkap</label>
+              <input id="bnsName" type="text" placeholder="Contoh: Rizky Pratama" required />
+            </div>
+            <div class="field">
+              <label for="bnsPhone">Nomor WA Aktif</label>
+              <input id="bnsPhone" type="tel" placeholder="08xxxxxxxxxx" required />
+            </div>
+            <div class="field">
+              <label for="bnsSchool">Asal Sekolah / Instansi</label>
+              <input id="bnsSchool" type="text" placeholder="SMA / Umum" required />
+            </div>
+            <div class="field">
+              <label for="bnsTarget">Target Seleksi</label>
+              <select id="bnsTarget" required>
+                <option value="TNI / POLRI">TNI / POLRI</option>
+                <option value="Sekolah Kedinasan (IPDN/STTD/STAN/dll)">Sekolah Kedinasan (IPDN/STTD/STAN/dll)</option>
+                <option value="CPNS / UNHAN">CPNS / UNHAN</option>
+                <option value="Taruna Nusantara / SMA Unggulan">Taruna Nusantara / SMA Unggulan</option>
+                <option value="Umum / Prestasi Atletik & Renang">Umum / Prestasi Atletik &amp; Renang</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bnsPackage">Paket &amp; Biaya</label>
+              <select id="bnsPackage" required>
+                <option value="Bulanan Reguler|400000">Bulanan Reguler — Rp 400.000</option>
+                <option value="Bulanan Intensif|650000">Bulanan Intensif — Rp 650.000</option>
+                <option value="Privat Renang / Fisik|800000">Privat Renang / Fisik — Rp 800.000</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bnsSession">Pilihan Sesi</label>
+              <select id="bnsSession" required>
+                <option value="Pagi (06:00 - 08:00)">Pagi (06:00 - 08:00)</option>
+                <option value="Sore (15:30 - 17:30)">Sore (15:30 - 17:30)</option>
+                <option value="Fleksibel (Konfirmasi Admin)">Fleksibel (Konfirmasi Admin)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" id="bnsSubmitBtn" style="width: 100%;">
+              Buat Kode &amp; Simpan Pendaftaran
+            </button>
+          </form>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+          <div class="result-box" id="bnsResult">
+            <p class="result-code" id="bnsResultCode">BNS-2026-0000</p>
+            <p class="result-meta" id="bnsResultMeta">Total: Rp 0</p>
+            <a id="bnsWaLink" class="btn btn-dark" href="#" target="_blank" rel="noopener" style="width: 100%;">
+              Kirim Konfirmasi WA
+            </a>
+          </div>
+        </div>
+      </section>
 
-    // Samakan dengan firebaseConfig di owner.html jika sudah siap
-  const firebaseConfig = {
-  apiKey: "AIzaSyDjopZhZ6GvkW_nUUy9NrC1yB6lyDrXzd8",
-  authDomain: "prakarsa-sports.firebaseapp.com",
-  projectId: "prakarsa-sports",
-  storageBucket: "prakarsa-sports.firebasestorage.app",
-  messagingSenderId: "424996328134",
-  appId: "1:424996328134:web:1eb22af5ff78e84dae3dc7"
-};
+      <!-- SLIDE 4: PRAKARSA WEAR (SHOP) -->
+      <section class="slide" id="slide-wear">
+        <div class="card">
+          <span class="eyebrow">@prakarsa.wear</span>
+          <h2 class="section-title">Prakarsa Wear (Shop)</h2>
+          <p class="section-desc">Apparel lari dan latihan bahan adem untuk sesi Binsik harian maupun kompetisi.</p>
 
+          <div class="grid-2" style="margin-bottom: 18px;">
+            <div class="product-card">
+              <div>
+                <h3 style="font-size: 22px;">Jersey #WEBORNTOWIN</h3>
+                <p style="font-size: 12px; color: var(--muted); margin: 4px 0 0;">Ringan, cepat kering, potongan atletis.</p>
+              </div>
+              <div class="product-price">Rp 135.000</div>
+              <button class="btn btn-soft" onclick="selectProduct('Jersey #WEBORNTOWIN', 135000)">Pilih Produk</button>
+            </div>
+            <div class="product-card">
+              <div>
+                <h3 style="font-size: 22px;">Jersey RUN TO BREATHE</h3>
+                <p style="font-size: 12px; color: var(--muted); margin: 4px 0 0;">Sirkulasi udara maksimal untuk lari jarak jauh.</p>
+              </div>
+              <div class="product-price">Rp 135.000</div>
+              <button class="btn btn-soft" onclick="selectProduct('Jersey RUN TO BREATHE', 135000)">Pilih Produk</button>
+            </div>
+          </div>
 
-    const CFG_KEY = "prakarsa_owner_cfg_v1";
-    const BNS_KEY = "prakarsa_bns_v1";
-    const WR_KEY = "prakarsa_wr_v1";
-    const DEFAULT_CFG = {
-      title: "Prakarsa Sports",
-      tagline: "Disiplin, Fisik Prima, Siap Seleksi",
-      hero: "Pembinaan fisik Binsik, Renang, Atletik & Judo.",
-      waNumber: "62895707361818",
-      bankInfo: "SeaBank a.n. Galih Prakarsa — 901401530329"
+          <form id="wrForm">
+            <div class="field">
+              <label for="wrProduct">Produk Dipilih</label>
+              <select id="wrProduct" required>
+                <option value="Jersey #WEBORNTOWIN|135000">Jersey #WEBORNTOWIN — Rp 135.000</option>
+                <option value="Jersey RUN TO BREATHE|135000">Jersey RUN TO BREATHE — Rp 135.000</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="wrName">Nama Pemesan</label>
+              <input id="wrName" type="text" placeholder="Nama lengkap" required />
+            </div>
+            <div class="field">
+              <label for="wrPhone">Nomor WA</label>
+              <input id="wrPhone" type="tel" placeholder="08xxxxxxxxxx" required />
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="wrSize">Ukuran</label>
+                <select id="wrSize" required>
+                  <option value="S">S</option>
+                  <option value="M" selected>M</option>
+                  <option value="L">L</option>
+                  <option value="XL">XL</option>
+                  <option value="XXL">XXL</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="wrQty">Jumlah</label>
+                <input id="wrQty" type="number" min="1" value="1" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="wrAddress">Alamat Pengiriman / Ambil di Tempat</label>
+              <input id="wrAddress" type="text" placeholder="Kota / Kecamatan atau Ambil di Lokasi" required />
+            </div>
+            <button type="submit" class="btn btn-primary" id="wrSubmitBtn" style="width: 100%;">
+              Checkout &amp; Buat Kode Pesanan
+            </button>
+          </form>
+
+          <div class="result-box" id="wrResult">
+            <p class="result-code" id="wrResultCode">WR-2026-0000</p>
+            <p class="result-meta" id="wrResultMeta">Total: Rp 0</p>
+            <a id="wrWaLink" class="btn btn-dark" href="#" target="_blank" rel="noopener" style="width: 100%;">
+              Konfirmasi Pesanan via WA
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <footer>
+      &copy; 2026 Prakarsa Sports Lampung &middot; Disiplin, Fisik Prima, Siap Seleksi
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">Tersalin!</div>
+
+  <!-- Firebase SDK (Compat ringan & stabil untuk GitHub Pages) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    // Konfigurasi Firebase Prakarsa Sports (asia-southeast2)
+    const firebaseConfig = {
+      apiKey: "AIzaSyDjopZhZ6GvkW_nUUy9NrC1yB6lyDrXzd8",
+      authDomain: "prakarsa-sports.firebaseapp.com",
+      projectId: "prakarsa-sports",
+      storageBucket: "prakarsa-sports.firebasestorage.app",
+      messagingSenderId: "424996328134",
+      appId: "1:424996328134:web:1eb22af5ff78e84dae3dc7"
     };
 
-    let db = null;
-    let cart = [];
-    let currentCfg = { ...DEFAULT_CFG };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
 
-    const firebaseReady = Object.values(firebaseConfig).every(v => v && !String(v).startsWith("ISI_"));
-    if (firebaseReady) {
-      try {
-        const app = initializeApp(firebaseConfig);
-        db = getFirestore(app);
-      } catch (err) {
-        console.warn("Firebase dilewati:", err);
-      }
-    }
+    let adminWa = "6289517925486";
 
-    function showToast(msg) {
+    // Helper
+    const rupiah = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+    const showToast = (msg) => {
       const t = document.getElementById("toast");
       t.textContent = msg;
-      t.classList.remove("hidden");
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => t.classList.add("hidden"), 2000);
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    };
+
+    function updateWaTop() {
+      const clean = adminWa.replace(/\D/g, "").replace(/^0/, "62");
+      document.getElementById("topWaBtn").href =
+        "https://wa.me/" + clean + "?text=" + encodeURIComponent("Halo Admin Prakarsa Sports, saya mau tanya info program latihan.");
+    }
+    updateWaTop();
+
+    // Sinkron pengaturan situs dari Firestore (settings/siteConfig)
+    db.collection("settings").doc("siteConfig").onSnapshot((doc) => {
+      if (!doc.exists) return;
+      const d = doc.data();
+      if (d.title) document.title = d.title;
+      if (d.brandName) document.querySelectorAll('[data-site-field="brandName"]').forEach(el => el.textContent = d.brandName);
+      if (d.tagline) document.querySelectorAll('[data-site-field="tagline"]').forEach(el => el.textContent = d.tagline);
+      if (d.heroTitle) document.querySelectorAll('[data-site-field="heroTitle"]').forEach(el => el.textContent = d.heroTitle);
+      if (d.heroDesc) document.querySelectorAll('[data-site-field="heroDesc"]').forEach(el => el.textContent = d.heroDesc);
+      if (d.wa) { adminWa = d.wa; updateWaTop(); }
+    }, () => {});
+
+    // Horizontal Slide Navigation
+    const deck = document.getElementById("deck");
+    const pills = document.querySelectorAll(".nav-pill");
+
+    function goSlide(idx) {
+      const slideWidth = deck.clientWidth;
+      deck.scrollTo({ left: idx * (slideWidth + 16), behavior: "smooth" });
+      pills.forEach((p, i) => p.classList.toggle("active", i === idx));
     }
 
-    function applySiteConfig(raw = {}) {
+    let scrollTimer;
+    deck.addEventListener("scroll", () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const idx = Math.round(deck.scrollLeft / (deck.clientWidth + 16));
+        pills.forEach((p, i) => p.classList.toggle("active", i === idx));
+      }, 60);
+    }, { passive: true });
+
+    // Salin Rekening
+    function copyRek() {
+      const num = document.getElementById("bankNumber").textContent.trim();
+      navigator.clipboard.writeText(num).then(() => showToast("Nomor rekening tersalin!"));
+    }
+
+    // Pilih Produk Shop
+    function selectProduct(name, price) {
+      const sel = document.getElementById("wrProduct");
+      sel.value = name + "|" + price;
+      document.getElementById("wrName").focus();
+      showToast(name + " dipilih");
+    }
+
+    // Submit Pendaftaran Binsik -> registrations_bns
+    document.getElementById("bnsForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("bnsSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Menyimpan...";
+
       try {
-        const cleanWA = String(raw.waNumber || DEFAULT_CFG.waNumber).replace(/\D/g, "");
-        currentCfg = { ...DEFAULT_CFG, ...raw, waNumber: cleanWA };
-        document.title = currentCfg.title;
-        document.querySelectorAll('[data-site-field="title"]').forEach(el => { el.textContent = currentCfg.title; });
-        document.querySelectorAll('[data-site-field="tagline"]').forEach(el => { el.textContent = currentCfg.tagline; });
-        document.querySelectorAll('[data-site-field="hero"]').forEach(el => { el.textContent = currentCfg.hero; });
-        document.querySelectorAll('[data-site-field="bankInfo"]').forEach(el => { el.textContent = currentCfg.bankInfo; });
-        document.querySelectorAll('[data-site-field="waLink"]').forEach(el => {
-          if (el.tagName === "A") el.href = `https://wa.me/${cleanWA}`;
+        const name = document.getElementById("bnsName").value.trim();
+        const phone = document.getElementById("bnsPhone").value.trim();
+        const school = document.getElementById("bnsSchool").value.trim();
+        const target = document.getElementById("bnsTarget").value;
+        const [pkgLabel, pkgPriceStr] = document.getElementById("bnsPackage").value.split("|");
+        const session = document.getElementById("bnsSession").value;
+        const amount = Number(pkgPriceStr);
+        const code = "BNS-2026-" + Math.floor(1000 + Math.random() * 9000);
+
+        await db.collection("registrations_bns").doc(code).set({
+          code,
+          name,
+          phone,
+          school,
+          target,
+          packageName: pkgLabel + " (" + rupiah(amount) + ") (" + session + ")",
+          amount,
+          status: "Menunggu Verifikasi",
+          createdAt: Date.now()
         });
-        localStorage.setItem(CFG_KEY, JSON.stringify(currentCfg));
+
+        const cleanWa = adminWa.replace(/\D/g, "").replace(/^0/, "62");
+        const msg = `Halo Admin Prakarsa Sports, saya sudah daftar Binsik:\n\nKode: ${code}\nNama: ${name}\nNo WA: ${phone}\nAsal: ${school}\nTarget: ${target}\nPaket: ${pkgLabel} (${session})\nTotal: ${rupiah(amount)}`;
+
+        document.getElementById("bnsResultCode").textContent = "Kode Terdaftar: " + code;
+        document.getElementById("bnsResultMeta").textContent = "Total: " + rupiah(amount);
+        document.getElementById("bnsWaLink").href = "https://wa.me/" + cleanWa + "?text=" + encodeURIComponent(msg);
+        document.getElementById("bnsResult").classList.add("show");
+        showToast("Pendaftaran tersimpan!");
+        e.target.reset();
       } catch (err) {
-        console.warn("Gagal pasang config:", err);
+        alert("Gagal menyimpan pendaftaran: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Buat Kode & Simpan Pendaftaran";
       }
-    }
+    });
 
-    window.gantiHalaman = (view) => {
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === view));
-      document.getElementById("view-binsik").classList.toggle("hidden", view !== "binsik");
-      document.getElementById("view-shop").classList.toggle("hidden", view !== "shop");
-    };
-
-    window.salinRekening = async () => {
-      const match = currentCfg.bankInfo.match(/\d{6,}/);
-      const textToCopy = match ? match[0] : currentCfg.bankInfo;
-      try {
-        await navigator.clipboard.writeText(textToCopy);
-        showToast("Nomor rekening disalin!");
-      } catch (_) {
-        showToast("Salin manual: " + textToCopy);
-      }
-    };
-
-    function buatKode(prefix) {
-      const year = new Date().getFullYear();
-      const rand = String(Math.floor(1000 + Math.random() * 9000));
-      return `${prefix}-${year}-${rand}`;
-    }
-
-    function simpanLokal(key, item) {
-      try {
-        const list = JSON.parse(localStorage.getItem(key) || "[]");
-        list.unshift(item);
-        localStorage.setItem(key, JSON.stringify(list.slice(0, 100)));
-      } catch (_) {}
-    }
-
-    window.daftarBinsik = async (e) => {
+    // Submit Checkout Prakarsa Wear -> orders_wr
+    document.getElementById("wrForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const paketEl = document.getElementById("bnsPaket");
-      const opt = paketEl.options[paketEl.selectedIndex];
-      const record = {
-        code: buatKode("BNS"),
-        name: document.getElementById("bnsNama").value.trim(),
-        phone: document.getElementById("bnsHP").value.trim(),
-        school: document.getElementById("bnsSekolah").value.trim(),
-        target: document.getElementById("bnsTarget").value,
-        packageName: `${paketEl.value} (${document.getElementById("bnsSesi").value})`,
-        amount: Number(opt.dataset.amount || 400000),
-        status: "Menunggu Verifikasi",
-        createdAt: Date.now()
-      };
+      const btn = document.getElementById("wrSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Memproses...";
 
-      simpanLokal(BNS_KEY, record);
-      if (db) {
-        try { await setDoc(doc(db, "registrations_bns", record.code), record); } catch (_) {}
+      try {
+        const [productName, priceStr] = document.getElementById("wrProduct").value.split("|");
+        const name = document.getElementById("wrName").value.trim();
+        const phone = document.getElementById("wrPhone").value.trim();
+        const size = document.getElementById("wrSize").value;
+        const qty = Math.max(1, Number(document.getElementById("wrQty").value || 1));
+        const address = document.getElementById("wrAddress").value.trim();
+        const amount = Number(priceStr) * qty;
+        const code = "WR-2026-" + Math.floor(1000 + Math.random() * 9000);
+
+        await db.collection("orders_wr").doc(code).set({
+          code,
+          name,
+          phone,
+          product: productName,
+          size,
+          qty,
+          address,
+          amount,
+          status: "Menunggu Pembayaran",
+          createdAt: Date.now()
+        });
+
+        const cleanWa = adminWa.replace(/\D/g, "").replace(/^0/, "62");
+        const msg = `Halo Admin Prakarsa Wear, saya mau konfirmasi pesanan:\n\nKode: ${code}\nNama: ${name}\nProduk: ${productName}\nUkuran: ${size} x ${qty}\nAlamat: ${address}\nTotal: ${rupiah(amount)}`;
+
+        document.getElementById("wrResultCode").textContent = "Kode Pesanan: " + code;
+        document.getElementById("wrResultMeta").textContent = "Total: " + rupiah(amount);
+        document.getElementById("wrWaLink").href = "https://wa.me/" + cleanWa + "?text=" + encodeURIComponent(msg);
+        document.getElementById("wrResult").classList.add("show");
+        showToast("Pesanan tersimpan!");
+        e.target.reset();
+      } catch (err) {
+        alert("Gagal menyimpan pesanan: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Checkout & Buat Kode Pesanan";
       }
-
-      const pesan = [
-        "[PENDAFTARAN BINSIK - PRAKARSA SPORTS]",
-        `Kode: ${record.code}`,
-        `Nama: ${record.name}`,
-        `HP: ${record.phone}`,
-        `Asal: ${record.school}`,
-        `Target: ${record.target}`,
-        `Paket: ${record.packageName}`,
-        `Total: Rp ${record.amount.toLocaleString("id-ID")}`,
-        `Transfer ke: ${currentCfg.bankInfo}`
-      ].join("\n");
-
-      const waUrl = `https://wa.me/${currentCfg.waNumber}?text=${encodeURIComponent(pesan)}`;
-      const box = document.getElementById("hasilBinsik");
-      box.classList.remove("hidden");
-      box.innerHTML = `
-        <div><strong>Kode Terdaftar: ${record.code}</strong></div>
-        <div class="muted" style="margin: 4px 0 10px;">Total: Rp ${record.amount.toLocaleString("id-ID")}</div>
-        <a class="btn-link primary" href="${waUrl}" target="_blank" rel="noopener">Kirim Konfirmasi WA</a>
-      `;
-      showToast("Kode BNS dibuat!");
-    };
-
-    window.tambahKeranjang = (name, price, sizeId) => {
-      const size = document.getElementById(sizeId).value;
-      cart.push({ name, price, size, qty: 1 });
-      renderKeranjang();
-      showToast("Ditambahkan ke keranjang");
-    };
-
-    window.renderKeranjang = () => {
-      const box = document.getElementById("keranjangBox");
-      const wilEl = document.getElementById("wrWilayah");
-      const ongkir = Number(wilEl.options[wilEl.selectedIndex].dataset.ongkir || 0);
-      if (!cart.length) {
-        box.innerHTML = `<strong>Keranjang Kosong</strong><div class="muted">Pilih produk di atas untuk checkout.</div>`;
-        return;
-      }
-      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      const total = subtotal + ongkir;
-      box.innerHTML = `
-        <div><strong>Item (${cart.length}):</strong> ${cart.map(i => `${i.name} [${i.size}]`).join(", ")}</div>
-        <div class="muted" style="margin-top: 4px;">Total (termasuk ongkir): <strong>Rp ${total.toLocaleString("id-ID")}</strong></div>
-      `;
-    };
-
-    window.checkoutShop = async (e) => {
-      e.preventDefault();
-      if (!cart.length) {
-        showToast("Pilih produk dulu.");
-        return;
-      }
-      const wilEl = document.getElementById("wrWilayah");
-      const ongkir = Number(wilEl.options[wilEl.selectedIndex].dataset.ongkir || 0);
-      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      const order = {
-        code: buatKode("WR"),
-        customerName: document.getElementById("wrNama").value.trim(),
-        phone: document.getElementById("wrHP").value.trim(),
-        address: `${document.getElementById("wrAlamat").value.trim()} (${wilEl.value})`,
-        items: [...cart],
-        total: subtotal + ongkir,
-        status: "Menunggu Verifikasi",
-        createdAt: Date.now()
-      };
-
-      simpanLokal(WR_KEY, order);
-      if (db) {
-        try { await setDoc(doc(db, "orders_wr", order.code), order); } catch (_) {}
-      }
-
-      const pesan = [
-        "[PESANAN SHOP - PRAKARSA WEAR]",
-        `Kode: ${order.code}`,
-        `Pembeli: ${order.customerName}`,
-        `HP: ${order.phone}`,
-        `Item: ${order.items.map(i => `${i.name} (${i.size})`).join(", ")}`,
-        `Alamat: ${order.address}`,
-        `Total Akhir: Rp ${order.total.toLocaleString("id-ID")}`,
-        `Transfer ke: ${currentCfg.bankInfo}`
-      ].join("\n");
-
-      const waUrl = `https://wa.me/${currentCfg.waNumber}?text=${encodeURIComponent(pesan)}`;
-      const box = document.getElementById("hasilShop");
-      box.classList.remove("hidden");
-      box.innerHTML = `
-        <div><strong>Kode Pesanan: ${order.code}</strong></div>
-        <div class="muted" style="margin: 4px 0 10px;">Total Akhir: Rp ${order.total.toLocaleString("id-ID")}</div>
-        <a class="btn-link primary" href="${waUrl}" target="_blank" rel="noopener">Kirim Pesanan WA</a>
-      `;
-      cart = [];
-      renderKeranjang();
-      showToast("Pesanan WR dibuat!");
-    };
-
-    try {
-      const cached = JSON.parse(localStorage.getItem(CFG_KEY) || "null");
-      applySiteConfig(cached || DEFAULT_CFG);
-    } catch (_) {
-      applySiteConfig(DEFAULT_CFG);
-    }
-
-    if (db) {
-      onSnapshot(
-        doc(db, "settings", "siteConfig"),
-        snap => { if (snap.exists()) applySiteConfig(snap.data()); },
-        err => console.warn("Listener siteConfig off:", err)
-      );
-    }
+    });
   </script>
 </body>
 </html>
