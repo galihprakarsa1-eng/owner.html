@@ -72,6 +72,7 @@
       transition: transform 0.14s ease;
     }
     .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-primary { background: linear-gradient(145deg, var(--orange), #f97316); color: #fff; box-shadow: var(--clay-btn); }
     .btn-dark { background: var(--text); color: #fff; box-shadow: var(--clay-dark); }
     .btn-soft { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
@@ -98,10 +99,10 @@
     .badge.ok { background: var(--ok-bg); color: var(--ok); }
     .meta { font-size: 13px; color: var(--text); margin: 2px 0; }
     .muted { font-size: 12px; color: var(--muted); }
-    .notice-warn {
-      background: var(--warn-bg);
-      color: #92400e;
-      border: 1px solid #f5d08a;
+    .notice-info {
+      background: var(--gold-soft);
+      color: #7c4a03;
+      border: 1px solid #f2e1b6;
       border-radius: 12px;
       padding: 9px 12px;
       font-size: 11.5px;
@@ -173,7 +174,7 @@
     <div class="card topbar">
       <div>
         <h1 class="brand-title">Owner Dashboard</h1>
-        <div class="brand-sub">Prakarsa Sports &middot; Real-Time Firestore</div>
+        <div class="brand-sub">Prakarsa Sports &middot; Real-Time Firestore + Cloudinary CDN</div>
       </div>
       <div style="display: flex; gap: 8px; flex-wrap: wrap;">
         <a href="./index.html" class="btn btn-soft">Lihat Web Publik</a>
@@ -196,10 +197,9 @@
       <button class="tab" onclick="switchTab('members', this)">Member PS</button>
       <button class="tab" onclick="switchTab('catalog', this)">Program &amp; Produk</button>
       <button class="tab" onclick="switchTab('alumni', this)">Kelola Alumni</button>
-      <button class="tab" onclick="switchTab('cfg', this)">Edit Judul, Profil &amp; WA</button>
+      <button class="tab" onclick="switchTab('cfg', this)">Edit Judul, Profil, WA &amp; Cloudinary</button>
     </div>
 
-    <!-- TAB BINSIK -->
     <section class="panel active" id="panel-bns">
       <div class="card">
         <div class="item-head" style="margin-bottom: 12px;">
@@ -213,7 +213,6 @@
       </div>
     </section>
 
-    <!-- TAB SHOP -->
     <section class="panel" id="panel-wr">
       <div class="card">
         <div class="item-head" style="margin-bottom: 12px;">
@@ -224,7 +223,6 @@
       </div>
     </section>
 
-    <!-- TAB MEMBER PS -->
     <section class="panel" id="panel-members">
       <div class="card">
         <div class="item-head" style="margin-bottom: 12px;">
@@ -241,7 +239,6 @@
       </div>
     </section>
 
-    <!-- TAB PROGRAM & PRODUK -->
     <section class="panel" id="panel-catalog">
       <div class="grid-2">
         <div class="card">
@@ -261,7 +258,7 @@
 
         <div class="card">
           <h2 style="font-size: 24px; margin-bottom: 10px;">Tambah / Edit Produk Shop</h2>
-          <div class="notice-warn">Storage Firebase belum aktif (Spark). Pakai <strong>URL Foto</strong> (mis. link gambar repo GitHub/Netlify) agar foto produk tampil.</div>
+          <div class="notice-info">Pilih foto dari galeri untuk otomatis kompres HD &amp; upload ke Cloudinary, atau isi URL manual / <code>./assets/wear/...</code>.</div>
           <form id="productForm">
             <input type="hidden" id="prodId" />
             <div class="field"><label for="prodName">Nama Produk</label><input id="prodName" type="text" required placeholder="Jersey #WEBORNTOWIN" /></div>
@@ -269,15 +266,16 @@
             <div class="field"><label for="prodDiscount">Badge Diskon (Opsional)</label><input id="prodDiscount" type="text" placeholder="NEW / Hemat 15rb" /></div>
             <div class="field"><label for="prodDesc">Deskripsi</label><textarea id="prodDesc" rows="2"></textarea></div>
             <div class="field">
-              <label for="prodUrl">URL Foto Produk (Wajib jika tanpa Storage)</label>
-              <input id="prodUrl" type="url" placeholder="https://... (link gambar aktif)" />
+              <label for="prodPhoto">Upload Foto Produk (Galeri → Cloudinary)</label>
+              <input id="prodPhoto" type="file" accept="image/*" />
+              <div class="muted" id="prodPhotoStatus">Belum ada file dipilih.</div>
             </div>
             <div class="field">
-              <label for="prodPhoto">File Galeri (Hanya peringatan bila Storage nonaktif)</label>
-              <input id="prodPhoto" type="file" accept="image/*" onchange="warnStorageDisabled(this)" />
+              <label for="prodUrl">URL Foto Produk (Auto-isi setelah upload atau manual)</label>
+              <input id="prodUrl" type="text" placeholder="https://res.cloudinary.com/... atau ./assets/wear/jersey.jpg" />
             </div>
             <div class="actions">
-              <button type="submit" class="btn btn-primary">Simpan Produk</button>
+              <button type="submit" class="btn btn-primary" id="prodSubmitBtn">Simpan Produk</button>
               <button type="button" class="btn btn-soft" onclick="resetProductForm()">Batal</button>
             </div>
           </form>
@@ -295,7 +293,6 @@
       </div>
     </section>
 
-    <!-- TAB KELOLA ALUMNI -->
     <section class="panel" id="panel-alumni">
       <div class="card">
         <h2 style="font-size: 24px; margin-bottom: 6px;">Kelola Instansi Alumni</h2>
@@ -309,7 +306,7 @@
 
       <div class="card">
         <h2 style="font-size: 24px; margin-bottom: 10px;">Tambah / Edit Data Alumni</h2>
-        <div class="notice-warn">Storage Firebase belum aktif (Spark). Isi <strong>URL Foto Alumni</strong> agar foto tampil di Owner &amp; Web Publik.</div>
+        <div class="notice-info">Pilih foto dari galeri untuk otomatis kompres HD &amp; upload ke Cloudinary, atau isi URL manual / <code>./assets/alumni/...</code>.</div>
         <form id="alumniForm">
           <input type="hidden" id="alumniId" />
           <div class="grid-2">
@@ -318,14 +315,18 @@
           </div>
           <div class="grid-2">
             <div class="field"><label for="alumniInst">Instansi Terpilih</label><select id="alumniInst"></select></div>
-            <div class="field"><label for="alumniUrl">URL Foto Alumni</label><input id="alumniUrl" type="url" placeholder="https://... (link gambar aktif)" /></div>
+            <div class="field">
+              <label for="alumniPhoto">Upload Foto Alumni (Galeri → Cloudinary)</label>
+              <input id="alumniPhoto" type="file" accept="image/*" />
+              <div class="muted" id="alumniPhotoStatus">Belum ada file dipilih.</div>
+            </div>
           </div>
           <div class="field">
-            <label for="alumniPhoto">File Galeri (Hanya peringatan bila Storage nonaktif)</label>
-            <input id="alumniPhoto" type="file" accept="image/*" onchange="warnStorageDisabled(this)" />
+            <label for="alumniUrl">URL Foto Alumni (Auto-isi setelah upload atau manual)</label>
+            <input id="alumniUrl" type="text" placeholder="https://res.cloudinary.com/... atau ./assets/alumni/nama.jpg" />
           </div>
           <div class="actions">
-            <button type="submit" class="btn btn-primary">Simpan Alumni</button>
+            <button type="submit" class="btn btn-primary" id="alumniSubmitBtn">Simpan Alumni</button>
             <button type="button" class="btn btn-soft" onclick="resetAlumniForm()">Batal</button>
           </div>
         </form>
@@ -337,10 +338,9 @@
       </div>
     </section>
 
-    <!-- TAB CONFIG -->
     <section class="panel" id="panel-cfg">
       <div class="card">
-        <h2 style="font-size: 26px; margin-bottom: 12px;">Edit Judul, Profil &amp; WA</h2>
+        <h2 style="font-size: 26px; margin-bottom: 12px;">Edit Judul, Profil, WA &amp; Cloudinary</h2>
         <form id="cfgForm">
           <div class="field"><label for="cfgTitle">Judul Tab Browser</label><input id="cfgTitle" type="text" /></div>
           <div class="field"><label for="cfgBrand">Nama Brand</label><input id="cfgBrand" type="text" /></div>
@@ -348,6 +348,10 @@
           <div class="field"><label for="cfgHeroTitle">Judul Utama (Hero)</label><input id="cfgHeroTitle" type="text" /></div>
           <div class="field"><label for="cfgHeroDesc">Deskripsi Singkat</label><textarea id="cfgHeroDesc" rows="3"></textarea></div>
           <div class="field"><label for="cfgWa">Nomor WA Admin</label><input id="cfgWa" type="text" /></div>
+          <div class="grid-2">
+            <div class="field"><label for="cfgCloudName">Cloudinary Cloud Name</label><input id="cfgCloudName" type="text" placeholder="sxujj4ob" /></div>
+            <div class="field"><label for="cfgUploadPreset">Cloudinary Unsigned Preset</label><input id="cfgUploadPreset" type="text" placeholder="sxujj4ob" /></div>
+          </div>
           <button type="submit" class="btn btn-primary">Simpan ke Firestore</button>
         </form>
       </div>
@@ -376,6 +380,7 @@
 
     let bnsData = [], wrData = [], membersData = [], programsData = [], productsData = [], alumniData = [];
     let alumniInstitutions = ["IPDN", "STTD", "TNI", "POLRI", "CPNS"];
+    let cloudConfig = { cloudName: "sxujj4ob", uploadPreset: "sxujj4ob" };
     const unsubs = [];
 
     const rupiah = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
@@ -386,12 +391,6 @@
       t.classList.add("show");
       setTimeout(() => t.classList.remove("show"), 2600);
     };
-
-    function warnStorageDisabled(input) {
-      if (input.files && input.files.length) {
-        showToast("Storage nonaktif: isi kolom URL Foto agar gambar tersimpan.");
-      }
-    }
 
     document.getElementById("pinForm").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -463,19 +462,66 @@
         renderAlumniAdmin(); updateStats();
       }));
       unsubs.push(db.collection("settings").doc("siteConfig").onSnapshot((doc) => {
-        if (!doc.exists) return;
-        const d = doc.data();
+        const d = doc.exists ? doc.data() : {};
         document.getElementById("cfgTitle").value = d.title || "";
         document.getElementById("cfgBrand").value = d.brandName || "";
         document.getElementById("cfgTagline").value = d.tagline || "";
         document.getElementById("cfgHeroTitle").value = d.heroTitle || "";
         document.getElementById("cfgHeroDesc").value = d.heroDesc || "";
         document.getElementById("cfgWa").value = d.wa || "";
+        cloudConfig = {
+          cloudName: (d.cloudinaryCloudName || "sxujj4ob").trim(),
+          uploadPreset: (d.cloudinaryUploadPreset || "sxujj4ob").trim()
+        };
+        document.getElementById("cfgCloudName").value = cloudConfig.cloudName;
+        document.getElementById("cfgUploadPreset").value = cloudConfig.uploadPreset;
         if (Array.isArray(d.alumniInstitutions) && d.alumniInstitutions.length) {
           alumniInstitutions = d.alumniInstitutions;
         }
         renderInstUI();
       }));
+    }
+
+    async function compressImageHD(file, maxSide = 1280, quality = 0.84) {
+      if (!file || !file.type.startsWith("image/")) return file;
+      const bitmap = await createImageBitmap(file);
+      const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(bitmap.width * scale);
+      canvas.height = Math.round(bitmap.height * scale);
+      const ctx = canvas.getContext("2d", { alpha: false });
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      bitmap.close();
+      const blob = await new Promise((res) => canvas.toBlob((b) => res(b || file), "image/jpeg", quality));
+      return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" });
+    }
+
+    async function uploadToCloudinary(file, folder, statusElId) {
+      const statusEl = document.getElementById(statusElId);
+      const cloudName = (document.getElementById("cfgCloudName").value || cloudConfig.cloudName || "sxujj4ob").trim();
+      const uploadPreset = (document.getElementById("cfgUploadPreset").value || cloudConfig.uploadPreset || "sxujj4ob").trim();
+      if (!cloudName || !uploadPreset) {
+        throw new Error("Isi dulu Cloudinary Cloud Name & Unsigned Preset di tab Edit Judul, Profil, WA & Cloudinary.");
+      }
+      if (statusEl) statusEl.textContent = "Mengompresi HD...";
+      const compressed = await compressImageHD(file, 1280, 0.84);
+
+      if (statusEl) statusEl.textContent = "Mengunggah ke Cloudinary...";
+      const fd = new FormData();
+      fd.append("file", compressed);
+      fd.append("upload_preset", uploadPreset);
+      fd.append("folder", folder);
+
+      const endpoint = `https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/image/upload`;
+      const res = await fetch(endpoint, { method: "POST", body: fd });
+      const data = await res.json();
+      if (!res.ok || !data.secure_url) {
+        throw new Error(data.error?.message || "Upload Cloudinary gagal");
+      }
+      if (statusEl) statusEl.textContent = "Terunggah ke Cloudinary CDN.";
+      return data.secure_url;
     }
 
     function proofHtml(d) {
@@ -606,19 +652,34 @@
 
     document.getElementById("productForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const id = document.getElementById("prodId").value || ("PRD-" + Date.now());
-      const imageUrl = document.getElementById("prodUrl").value.trim();
-      await db.collection("products").doc(id).set({
-        name: document.getElementById("prodName").value.trim(),
-        price: Number(document.getElementById("prodPrice").value || 0),
-        discountLabel: document.getElementById("prodDiscount").value.trim(),
-        desc: document.getElementById("prodDesc").value.trim(),
-        imageUrl,
-        active: true,
-        createdAt: Date.now()
-      }, { merge: true });
-      resetProductForm();
-      showToast(imageUrl ? "Produk & foto URL tersimpan" : "Produk tersimpan (tanpa foto)");
+      const btn = document.getElementById("prodSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Menyimpan...";
+      try {
+        const id = document.getElementById("prodId").value || ("PRD-" + Date.now());
+        let imageUrl = document.getElementById("prodUrl").value.trim();
+        const file = document.getElementById("prodPhoto").files?.[0];
+        if (file) {
+          imageUrl = await uploadToCloudinary(file, "prakarsa-sports/products", "prodPhotoStatus");
+          document.getElementById("prodUrl").value = imageUrl;
+        }
+        await db.collection("products").doc(id).set({
+          name: document.getElementById("prodName").value.trim(),
+          price: Number(document.getElementById("prodPrice").value || 0),
+          discountLabel: document.getElementById("prodDiscount").value.trim(),
+          desc: document.getElementById("prodDesc").value.trim(),
+          imageUrl,
+          active: true,
+          createdAt: Date.now()
+        }, { merge: true });
+        resetProductForm();
+        showToast("Produk tersimpan");
+      } catch (err) {
+        alert("Gagal simpan produk: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Simpan Produk";
+      }
     });
 
     function editProduct(id) {
@@ -630,8 +691,13 @@
       document.getElementById("prodDiscount").value = p.discountLabel || "";
       document.getElementById("prodDesc").value = p.desc || "";
       document.getElementById("prodUrl").value = p.imageUrl || "";
+      document.getElementById("prodPhotoStatus").textContent = "Siap ganti foto (opsional).";
     }
-    function resetProductForm() { document.getElementById("productForm").reset(); document.getElementById("prodId").value = ""; }
+    function resetProductForm() {
+      document.getElementById("productForm").reset();
+      document.getElementById("prodId").value = "";
+      document.getElementById("prodPhotoStatus").textContent = "Belum ada file dipilih.";
+    }
 
     function renderProducts() {
       const box = document.getElementById("productList");
@@ -675,17 +741,32 @@
 
     document.getElementById("alumniForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const id = document.getElementById("alumniId").value || ("ALM-" + Date.now());
-      const photoUrl = document.getElementById("alumniUrl").value.trim();
-      await db.collection("alumni").doc(id).set({
-        fullName: document.getElementById("alumniName").value.trim(),
-        gradYear: Number(document.getElementById("alumniYear").value || 2026),
-        institution: document.getElementById("alumniInst").value,
-        photoUrl,
-        updatedAt: Date.now()
-      }, { merge: true });
-      resetAlumniForm();
-      showToast(photoUrl ? "Alumni & foto URL tersimpan" : "Alumni tersimpan (tanpa foto)");
+      const btn = document.getElementById("alumniSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Menyimpan...";
+      try {
+        const id = document.getElementById("alumniId").value || ("ALM-" + Date.now());
+        let photoUrl = document.getElementById("alumniUrl").value.trim();
+        const file = document.getElementById("alumniPhoto").files?.[0];
+        if (file) {
+          photoUrl = await uploadToCloudinary(file, "prakarsa-sports/alumni", "alumniPhotoStatus");
+          document.getElementById("alumniUrl").value = photoUrl;
+        }
+        await db.collection("alumni").doc(id).set({
+          fullName: document.getElementById("alumniName").value.trim(),
+          gradYear: Number(document.getElementById("alumniYear").value || 2026),
+          institution: document.getElementById("alumniInst").value,
+          photoUrl,
+          updatedAt: Date.now()
+        }, { merge: true });
+        resetAlumniForm();
+        showToast("Alumni tersimpan");
+      } catch (err) {
+        alert("Gagal simpan alumni: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Simpan Alumni";
+      }
     });
 
     function editAlumni(id) {
@@ -696,8 +777,13 @@
       document.getElementById("alumniYear").value = a.gradYear || 2026;
       document.getElementById("alumniInst").value = a.institution || "";
       document.getElementById("alumniUrl").value = a.photoUrl || "";
+      document.getElementById("alumniPhotoStatus").textContent = "Siap ganti foto (opsional).";
     }
-    function resetAlumniForm() { document.getElementById("alumniForm").reset(); document.getElementById("alumniId").value = ""; }
+    function resetAlumniForm() {
+      document.getElementById("alumniForm").reset();
+      document.getElementById("alumniId").value = "";
+      document.getElementById("alumniPhotoStatus").textContent = "Belum ada file dipilih.";
+    }
 
     function renderAlumniAdmin() {
       const box = document.getElementById("alumniList");
@@ -750,15 +836,20 @@
 
     document.getElementById("cfgForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const cloudName = document.getElementById("cfgCloudName").value.trim() || "sxujj4ob";
+      const uploadPreset = document.getElementById("cfgUploadPreset").value.trim() || "sxujj4ob";
+      cloudConfig = { cloudName, uploadPreset };
       await db.collection("settings").doc("siteConfig").set({
         title: document.getElementById("cfgTitle").value.trim(),
         brandName: document.getElementById("cfgBrand").value.trim(),
         tagline: document.getElementById("cfgTagline").value.trim(),
         heroTitle: document.getElementById("cfgHeroTitle").value.trim(),
         heroDesc: document.getElementById("cfgHeroDesc").value.trim(),
-        wa: document.getElementById("cfgWa").value.trim()
+        wa: document.getElementById("cfgWa").value.trim(),
+        cloudinaryCloudName: cloudName,
+        cloudinaryUploadPreset: uploadPreset
       }, { merge: true });
-      showToast("Pengaturan tersimpan");
+      showToast("Pengaturan & Cloudinary tersimpan");
     });
 
     function shareBnsWa() {
