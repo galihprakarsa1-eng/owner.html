@@ -1306,6 +1306,48 @@
         anim.setSpeed(0.6);
       }
     });
-  </script>
+  </script><script>
+  function optimizeCloudinaryUrl(url, mode = "product") {
+    if (!url || typeof url !== "string") return "";
+    const marker = "/image/upload/";
+    const idx = url.indexOf(marker);
+    if (idx === -1 || !url.includes("res.cloudinary.com")) return url;
+
+    const afterUpload = url.slice(idx + marker.length);
+    if (/^(c_|w_|h_|q_|f_|g_)/.test(afterUpload)) return url;
+
+    const transform =
+      mode === "face"
+        ? "c_fill,g_face,w_600,h_800,q_auto,f_auto"
+        : "c_fill,w_800,h_600,q_auto,f_auto";
+
+    return `${url.slice(0, idx + marker.length)}${transform}/${afterUpload}`;
+  }
+
+  function applyCloudinaryAutoCrop() {
+    document.querySelectorAll("img").forEach((img) => {
+      const raw = img.dataset.rawSrc || img.getAttribute("src") || "";
+      if (!raw.includes("res.cloudinary.com")) return;
+      if (!img.dataset.rawSrc) img.dataset.rawSrc = raw;
+
+      const isAlumni = Boolean(img.closest(".alumni-photo, [id*='alumni'], [class*='alumni']"));
+      const targetUrl = optimizeCloudinaryUrl(raw, isAlumni ? "face" : "product");
+      if (targetUrl && img.getAttribute("src") !== targetUrl) {
+        img.onerror = function () {
+          this.onerror = null;
+          this.src = raw;
+        };
+        img.src = targetUrl;
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    applyCloudinaryAutoCrop();
+    const obs = new MutationObserver(() => applyCloudinaryAutoCrop());
+    obs.observe(document.body, { childList: true, subtree: true });
+  });
+</script>
+
 </body>
 </html>
