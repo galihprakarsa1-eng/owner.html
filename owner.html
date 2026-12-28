@@ -351,7 +351,17 @@
           <div class="grid-2">
             <div class="field"><label for="cfgCloudName">Cloudinary Cloud Name</label><input id="cfgCloudName" type="text" placeholder="sxujj4ob" /></div>
             <div class="field"><label for="cfgUploadPreset">Cloudinary Unsigned Preset</label><input id="cfgUploadPreset" type="text" placeholder="sxujj4ob" /></div>
-          </div>
+          </div><div class="owner-profile-photo-box" style="margin-top:12px;">
+  <label for="ownerProfilePhotoFile">Foto Profil Web (Galeri)</label>
+  <input id="ownerProfilePhotoFile" type="file" accept="image/*" />
+  <input id="ownerProfilePhotoUrl" type="hidden" data-site-field="profilePhotoUrl" />
+  <div style="margin-top:8px;display:flex;align-items:center;gap:10px;">
+    <img id="ownerProfilePhotoPreview" src="" alt="Preview Foto Profil"
+         style="width:64px;height:64px;object-fit:cover;border-radius:14px;display:none;" />
+    <span id="ownerProfilePhotoStatus" style="font-size:12px;opacity:.8;">Belum ada unggahan baru.</span>
+  </div>
+</div>
+
           <button type="submit" class="btn btn-primary">Simpan ke Firestore</button>
         </form>
       </div>
@@ -883,5 +893,58 @@
       showToast("JSON backup diunduh");
     }
   </script>
-</body>
+</body><script>
+(function () {
+  const CLOUD_NAME = "CLOUD_NAME_KAMU"; // ganti dengan cloud name Cloudinary kamu
+  const UPLOAD_PRESET = "sxujj4ob";
+  const fileInput = document.getElementById("ownerProfilePhotoFile");
+  const urlInput = document.getElementById("ownerProfilePhotoUrl");
+  const preview = document.getElementById("ownerProfilePhotoPreview");
+  const statusEl = document.getElementById("ownerProfilePhotoStatus");
+
+  if (!fileInput || !urlInput || !statusEl) return;
+
+  fileInput.addEventListener("change", async function () {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      statusEl.textContent = "Pilih file gambar dari galeri.";
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      statusEl.textContent = "Ukuran maksimal 5 MB agar tetap ringan.";
+      return;
+    }
+
+    statusEl.textContent = "Mengunggah ke Cloudinary...";
+    fileInput.disabled = true;
+
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("upload_preset", UPLOAD_PRESET);
+
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, {
+        method: "POST",
+        body: formData
+      });
+      const data = await res.json();
+      if (!res.ok || !data.secure_url) throw new Error("Upload gagal");
+
+      urlInput.value = data.secure_url;
+      if (preview) {
+        preview.src = data.secure_url;
+        preview.style.display = "block";
+      }
+      statusEl.textContent = "Terunggah ke Cloudinary CDN.";
+    } catch (err) {
+      statusEl.textContent = "Gagal upload. Coba ulang atau cek preset.";
+    } finally {
+      fileInput.disabled = false;
+    }
+  });
+})();
+</script>
+
 </html>
