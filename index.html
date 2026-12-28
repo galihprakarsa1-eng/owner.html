@@ -6,7 +6,7 @@
   <title data-site-field="title">Prakarsa Sports — Disiplin, Fisik Prima, Siap Seleksi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700;800&family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f6f4ef;
@@ -42,10 +42,30 @@
       overflow-x: hidden;
     }
 
+    /* Jost untuk H1-H3 & judul bagian */
     h1, h2, h3, .font-display {
-      font-family: 'Barlow Condensed', sans-serif;
-      letter-spacing: 0.02em;
+      font-family: 'Jost', sans-serif;
+      letter-spacing: -0.01em;
       margin: 0;
+    }
+
+    /* Word reveal helper */
+    .split-word {
+      display: inline-block;
+      margin-right: 0.22em;
+      will-change: transform, opacity;
+    }
+
+    /* Watermark resmi Prakarsa Wear dengan Montserrat */
+    .official-watermark {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(22, 22, 24, 0.28);
+      margin-bottom: 6px;
+      display: inline-block;
     }
 
     /* Sticky Top Nav */
@@ -81,9 +101,9 @@
       border-radius: 14px;
       background: linear-gradient(145deg, var(--orange), #f97316);
       color: #fff;
-      font-family: 'Barlow Condensed', sans-serif;
+      font-family: 'Jost', sans-serif;
       font-weight: 800;
-      font-size: 20px;
+      font-size: 18px;
       display: grid;
       place-items: center;
       box-shadow: var(--clay-btn);
@@ -92,8 +112,8 @@
 
     .brand-text strong {
       display: block;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 21px;
+      font-family: 'Jost', sans-serif;
+      font-size: 19px;
       line-height: 1;
       text-transform: uppercase;
     }
@@ -194,8 +214,28 @@
       border: 1px solid #f2e1b6;
     }
 
+    .hero-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-content {
+      flex: 1 1 280px;
+    }
+
+    .lottie-box {
+      width: 120px;
+      height: 120px;
+      flex-shrink: 0;
+      margin: 0 auto;
+    }
+
     .eyebrow {
       display: inline-block;
+      font-family: 'Poppins', sans-serif;
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
@@ -205,8 +245,8 @@
     }
 
     .hero-title {
-      font-size: 40px;
-      line-height: 0.98;
+      font-size: 34px;
+      line-height: 1.08;
       text-transform: uppercase;
       color: var(--text);
       margin-bottom: 8px;
@@ -264,12 +304,12 @@
 
     /* Payment Box */
     .bank-number {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 28px;
+      font-family: 'Jost', sans-serif;
+      font-size: 26px;
       font-weight: 700;
       color: var(--text);
       margin: 4px 0 12px;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
     }
 
     /* Grid for Programs & Products */
@@ -288,7 +328,7 @@
     }
 
     .mini-card h3 {
-      font-size: 22px;
+      font-size: 20px;
       margin-bottom: 4px;
       color: var(--text);
     }
@@ -302,6 +342,7 @@
     .tag-pill {
       display: inline-block;
       margin-top: 10px;
+      font-family: 'Poppins', sans-serif;
       font-size: 11px;
       font-weight: 600;
       padding: 4px 10px;
@@ -313,8 +354,8 @@
 
     /* Forms */
     .section-title {
-      font-size: 30px;
-      line-height: 1.05;
+      font-size: 28px;
+      line-height: 1.1;
       margin-bottom: 4px;
     }
 
@@ -367,8 +408,8 @@
     .result-box.show { display: block; }
 
     .result-code {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 26px;
+      font-family: 'Jost', sans-serif;
+      font-size: 24px;
       font-weight: 800;
       color: var(--orange-dark);
       margin: 0;
@@ -393,13 +434,12 @@
     }
 
     .product-price {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 24px;
+      font-family: 'Jost', sans-serif;
+      font-size: 22px;
       font-weight: 700;
       color: var(--orange);
     }
 
-    /* Footer */
     footer {
       text-align: center;
       font-size: 12px;
@@ -407,7 +447,6 @@
       padding-top: 10px;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 20px;
@@ -457,19 +496,22 @@
 
       <!-- SLIDE 1: BERANDA -->
       <section class="slide" id="slide-home">
-        <div class="card">
-          <span class="eyebrow">Akademi Pembinaan Fisik &amp; Atletik Lampung</span>
-          <h1 class="hero-title" data-site-field="heroTitle">Siap Seleksi TNI, POLRI, CPNS &amp; Kedinasan</h1>
-          <p class="hero-sub" data-site-field="heroDesc">
-            Pembinaan fisik terstruktur mencakup Binsik, Renang, Atletik, dan Judo bersama pelatih bersertifikat nasional.
-          </p>
-          <div class="cta-row">
-            <button class="btn btn-primary" onclick="goSlide(2)">Daftar Binsik</button>
-            <button class="btn btn-dark" onclick="goSlide(3)">Prakarsa Wear (Shop)</button>
+        <div class="card hero-flex">
+          <div class="hero-content">
+            <span class="eyebrow">Akademi Pembinaan Fisik &amp; Atletik Lampung</span>
+            <h1 class="hero-title js-word-reveal" data-site-field="heroTitle">Siap Seleksi TNI, POLRI, CPNS &amp; Kedinasan</h1>
+            <p class="hero-sub" data-site-field="heroDesc">
+              Pembinaan fisik terstruktur mencakup Binsik, Renang, Atletik, dan Judo bersama pelatih bersertifikat nasional.
+            </p>
+            <div class="cta-row">
+              <button class="btn btn-primary" onclick="goSlide(2)">Daftar Binsik</button>
+              <button class="btn btn-dark" onclick="goSlide(3)">Prakarsa Wear (Shop)</button>
+            </div>
           </div>
+          <div class="lottie-box" id="lottieFeature" aria-hidden="true"></div>
         </div>
 
-        <div class="card card-gold">
+        <div class="card card-gold js-reveal">
           <span class="eyebrow">Pembayaran Utama</span>
           <div style="font-weight: 600; font-size: 14px;">SeaBank a.n. Galih Prakarsa</div>
           <div class="bank-number" id="bankNumber">901401530329</div>
@@ -477,12 +519,12 @@
         </div>
 
         <div class="grid-2">
-          <div class="card mini-card">
+          <div class="card mini-card js-reveal">
             <h3>Target Seleksi</h3>
             <p>TNI, POLRI, CPNS, Taruna Nusantara, IPDN, STTD, UNHAN, STMKG, STAN &amp; Poltekip/Poltekim.</p>
             <span class="tag-pill">Program Terukur</span>
           </div>
-          <div class="card mini-card">
+          <div class="card mini-card js-reveal">
             <h3>Cabang Latihan</h3>
             <p>Lari &amp; Samapta, Renang kecepatan/teknik, Penguatan otot (Strength), dan Judo.</p>
             <span class="tag-pill">Coach Bersertifikat</span>
@@ -492,9 +534,9 @@
 
       <!-- SLIDE 2: PROGRAM -->
       <section class="slide" id="slide-program">
-        <div class="card">
+        <div class="card js-reveal">
           <span class="eyebrow">Kurikulum Latihan</span>
-          <h2 class="section-title">Program Prakarsa Sports</h2>
+          <h2 class="section-title js-word-reveal">Program Prakarsa Sports</h2>
           <p class="section-desc">Pilih pembinaan sesuai target seleksi atau peningkatan performa atletikmu.</p>
           <div class="grid-2">
             <div class="mini-card">
@@ -526,9 +568,9 @@
 
       <!-- SLIDE 3: DAFTAR BINSIK -->
       <section class="slide" id="slide-binsik">
-        <div class="card">
+        <div class="card js-reveal">
           <span class="eyebrow">Formulir Online</span>
-          <h2 class="section-title">Pendaftaran Binsik</h2>
+          <h2 class="section-title js-word-reveal">Pendaftaran Binsik</h2>
           <p class="section-desc">Isi data singkat, kode pendaftaran tersimpan otomatis, lalu kirim konfirmasi WA.</p>
 
           <form id="bnsForm">
@@ -587,15 +629,16 @@
 
       <!-- SLIDE 4: PRAKARSA WEAR (SHOP) -->
       <section class="slide" id="slide-wear">
-        <div class="card">
+        <div class="card js-reveal">
           <span class="eyebrow">@prakarsa.wear</span>
-          <h2 class="section-title">Prakarsa Wear (Shop)</h2>
+          <h2 class="section-title js-word-reveal">Prakarsa Wear (Shop)</h2>
           <p class="section-desc">Apparel lari dan latihan bahan adem untuk sesi Binsik harian maupun kompetisi.</p>
 
           <div class="grid-2" style="margin-bottom: 18px;">
             <div class="product-card">
               <div>
-                <h3 style="font-size: 22px;">Jersey #WEBORNTOWIN</h3>
+                <span class="official-watermark">Prakarsa Wear &middot; Official</span>
+                <h3 style="font-size: 20px;">Jersey #WEBORNTOWIN</h3>
                 <p style="font-size: 12px; color: var(--muted); margin: 4px 0 0;">Ringan, cepat kering, potongan atletis.</p>
               </div>
               <div class="product-price">Rp 135.000</div>
@@ -603,7 +646,8 @@
             </div>
             <div class="product-card">
               <div>
-                <h3 style="font-size: 22px;">Jersey RUN TO BREATHE</h3>
+                <span class="official-watermark">Prakarsa Wear &middot; Official</span>
+                <h3 style="font-size: 20px;">Jersey RUN TO BREATHE</h3>
                 <p style="font-size: 12px; color: var(--muted); margin: 4px 0 0;">Sirkulasi udara maksimal untuk lari jarak jauh.</p>
               </div>
               <div class="product-price">Rp 135.000</div>
@@ -671,12 +715,16 @@
 
   <div class="toast" id="toast">Tersalin!</div>
 
-  <!-- Firebase SDK (Compat ringan & stabil untuk GitHub Pages) -->
+  <!-- Firebase SDK (Tetap Utuh) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
+  <!-- GSAP + ScrollTrigger + Lottie (Ringan) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" defer></script>
+
   <script>
-    // Konfigurasi Firebase Prakarsa Sports (asia-southeast2)
     const firebaseConfig = {
       apiKey: "AIzaSyDjopZhZ6GvkW_nUUy9NrC1yB6lyDrXzd8",
       authDomain: "prakarsa-sports.firebaseapp.com",
@@ -691,7 +739,6 @@
 
     let adminWa = "6289517925486";
 
-    // Helper
     const rupiah = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
     const showToast = (msg) => {
       const t = document.getElementById("toast");
@@ -738,13 +785,11 @@
       }, 60);
     }, { passive: true });
 
-    // Salin Rekening
     function copyRek() {
       const num = document.getElementById("bankNumber").textContent.trim();
       navigator.clipboard.writeText(num).then(() => showToast("Nomor rekening tersalin!"));
     }
 
-    // Pilih Produk Shop
     function selectProduct(name, price) {
       const sel = document.getElementById("wrProduct");
       sel.value = name + "|" + price;
@@ -842,6 +887,59 @@
       } finally {
         btn.disabled = false;
         btn.textContent = "Checkout & Buat Kode Pesanan";
+      }
+    });
+
+    // Inisialisasi GSAP + ScrollTrigger + Lottie setelah library selesai dimuat
+    window.addEventListener("load", () => {
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Split kata ringan untuk judul
+        document.querySelectorAll(".js-word-reveal").forEach((el) => {
+          const text = el.textContent.trim();
+          if (!text) return;
+          el.innerHTML = text.split(/\s+/).map(w => `<span class="split-word">${w}</span>`).join(" ");
+          gsap.from(el.querySelectorAll(".split-word"), {
+            y: 16,
+            opacity: 0,
+            duration: 0.45,
+            stagger: 0.04,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 92%",
+              once: true
+            }
+          });
+        });
+
+        // Scroll reveal kartu
+        document.querySelectorAll(".js-reveal").forEach((card) => {
+          gsap.from(card, {
+            y: 18,
+            opacity: 0,
+            duration: 0.5,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 92%",
+              once: true
+            }
+          });
+        });
+      }
+
+      // Lottie ringan (1 titik, loop pelan)
+      if (window.lottie) {
+        const anim = lottie.loadAnimation({
+          container: document.getElementById("lottieFeature"),
+          renderer: "svg",
+          loop: true,
+          autoplay: true,
+          path: "https://assets2.lottiefiles.com/packages/lf20_qp1q7mct.json"
+        });
+        anim.setSpeed(0.6);
       }
     });
   </script>
