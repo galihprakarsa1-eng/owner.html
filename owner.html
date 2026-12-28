@@ -2,399 +2,563 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Owner Panel — Prakarsa Sports</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Owner Dashboard — Prakarsa Sports</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f1ea;
-      --card: #ffffff;
-      --text: #18181b;
-      --muted: #71717a;
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #faf8f4;
+      --text: #161618;
+      --muted: #66666e;
       --orange: #ea580c;
-      --gold: #d99a1b;
-      --border: #e4e4e7;
+      --orange-dark: #c2410c;
+      --gold: #d99b1e;
+      --gold-soft: #fef7e6;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn-bg: #fef3c7;
+      --border: #ebe7df;
+      --clay-shadow: 0 14px 30px -10px rgba(22, 22, 24, 0.12), inset 0 2px 0 rgba(255, 255, 255, 0.9), inset 0 -3px 0 rgba(22, 22, 24, 0.04);
+      --clay-btn: 0 8px 18px -6px rgba(234, 88, 12, 0.42), inset 0 2px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 0 rgba(0, 0, 0, 0.15);
+      --clay-dark: 0 8px 18px -6px rgba(22, 22, 24, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --radius-pill: 999px;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .wrap { max-width: 920px; margin: 0 auto; }
-    .card {
-      background: var(--card);
-      border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.06);
-    }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    button {
-      border: 0;
-      border-radius: 12px;
-      padding: 10px 15px;
-      font-weight: 700;
-      cursor: pointer;
-      background: #e4e4e7;
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
       color: var(--text);
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
     }
-    button.primary { background: var(--orange); color: #fff; }
-    button.active { background: var(--text); color: #fff; }
-    input {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 12px;
+
+    h1, h2, h3, .font-display {
+      font-family: 'Barlow Condensed', sans-serif;
+      letter-spacing: 0.02em;
+      margin: 0;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 16px 52px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: var(--clay-shadow);
+      margin-bottom: 14px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand-title {
+      font-size: 30px;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 10px 16px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+
+    .btn-primary { background: linear-gradient(145deg, var(--orange), #f97316); color: #fff; box-shadow: var(--clay-btn); }
+    .btn-dark { background: var(--text); color: #fff; box-shadow: var(--clay-dark); }
+    .btn-soft { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: #fee2e2; color: #b91c1c; }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 15px;
       border: 1px solid var(--border);
-      margin: 6px 0 12px;
+      box-shadow: var(--clay-shadow);
+    }
+
+    .stat small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+    .stat strong { font-family: 'Barlow Condensed', sans-serif; font-size: 30px; line-height: 1.1; color: var(--text); }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 14px;
+      padding-bottom: 2px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 10px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab.active { background: var(--text); color: #fff; border-color: var(--text); box-shadow: var(--clay-dark); }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Item Cards */
+    .item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .item-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .code { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700; }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--warn-bg);
+      color: #92400e;
+    }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); }
+
+    .meta { font-size: 13px; color: var(--text); margin: 2px 0; }
+    .muted { font-size: 12px; color: var(--muted); }
+    .price { font-family: 'Barlow Condensed', sans-serif; font-size: 23px; font-weight: 700; color: var(--orange); margin-top: 6px; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    .actions select {
+      padding: 8px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Form */
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-family: 'Poppins', sans-serif;
       font-size: 14px;
     }
-    .item {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+
+    /* Lock Screen */
+    .lock-wrap {
+      min-height: 82vh;
+      display: grid;
+      place-items: center;
+      padding: 16px;
     }
-    .badge {
-      background: #fef3c7;
-      color: #92400e;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
+    .lock-card {
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
     }
-    .muted { color: var(--muted); font-size: 13px; }
-    .hidden { display: none !important; }
-    .err { color: #dc2626; font-size: 13px; }
-    .ok { color: #15803d; font-size: 13px; font-weight: 600; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--text);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      z-index: 99;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <!-- Masuk PIN -->
-    <div id="gate" class="card" style="max-width: 360px; margin: 12vh auto; text-align: center;">
-      <h2 data-site-field="title" style="margin: 0 0 6px;">Mode Owner</h2>
-      <p data-site-field="tagline" class="muted" style="margin: 0 0 14px;">Masuk ke panel terpisah Prakarsa Sports</p>
-      <input id="pinInput" type="password" inputmode="numeric" placeholder="Masukkan PIN Owner" />
-      <button class="primary" style="width: 100%;" onclick="masukOwner()">Buka Panel</button>
-      <p id="pinErr" class="err hidden">PIN salah. Coba lagi.</p>
-    </div>
 
-    <!-- Dashboard Owner -->
-    <div id="panel" class="hidden">
-      <div class="row" style="margin-bottom: 12px;">
-        <div>
-          <h2 data-site-field="title" style="margin: 0;">Owner Panel — Prakarsa Sports</h2>
-          <span id="syncBadge" class="muted">Mode: Lokal / Menunggu Firebase</span>
-          <div id="bankPreview" class="muted" data-site-field="bankInfo">SeaBank a.n. Galih Prakarsa — 901401530329</div>
+  <!-- KUNCI PIN -->
+  <div class="lock-wrap" id="lockScreen">
+    <div class="card lock-card">
+      <div style="font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase;">Prakarsa Sports</div>
+      <h1 class="brand-title" style="margin: 6px 0;">Owner Dashboard</h1>
+      <p class="muted" style="margin-bottom: 16px;">Masukkan PIN admin untuk membuka rekap &amp; pengaturan.</p>
+      <form id="pinForm">
+        <div class="field">
+          <input type="password" inputmode="numeric" id="pinInput" placeholder="Masukkan PIN" required style="text-align: center; letter-spacing: 0.2em;" />
         </div>
-        <div class="row">
-          <a id="waPreviewLink" data-site-field="waLink" href="https://wa.me/62895707361818" target="_blank" rel="noopener">Cek WA</a>
-          <button onclick="keluarOwner()">Kunci</button>
-        </div>
-      </div>
-
-      <div class="tabs">
-        <button class="tab active" data-tab="bns" onclick="pindahTab('bns')">Rekap Binsik (BNS)</button>
-        <button class="tab" data-tab="wr" onclick="pindahTab('wr')">Rekap Shop (WR)</button>
-        <button class="tab" data-tab="cfg" onclick="pindahTab('cfg')">Edit Judul, Profil & WA</button>
-      </div>
-
-      <!-- BNS -->
-      <section id="sec-bns" class="card">
-        <div class="row" style="margin-bottom: 12px;">
-          <h3 style="margin: 0;">Pendaftar Binsik (BNS)</h3>
-          <div class="row">
-            <button onclick="shareRekapWA('bns')">Share WA</button>
-            <button class="primary" onclick="downloadRekap('bns')">Save Dokumen BNS</button>
-          </div>
-        </div>
-        <div id="listBNS" class="muted">Belum ada data BNS.</div>
-      </section>
-
-      <!-- WR -->
-      <section id="sec-wr" class="card hidden">
-        <div class="row" style="margin-bottom: 12px;">
-          <h3 style="margin: 0;">Pesanan Prakarsa Wear (WR)</h3>
-          <div class="row">
-            <button onclick="shareRekapWA('wr')">Share WA</button>
-            <button class="primary" onclick="downloadRekap('wr')">Save Dokumen WR</button>
-          </div>
-        </div>
-        <div id="listWR" class="muted">Belum ada data WR.</div>
-      </section>
-
-      <!-- PENGATURAN -->
-      <section id="sec-cfg" class="card hidden">
-        <h3 style="margin: 0 0 12px;">Pengaturan Utama (Sinkron ke index.html)</h3>
-        <label>Judul Web / Brand</label>
-        <input id="cfgTitle" placeholder="Prakarsa Sports" />
-
-        <label>Tagline</label>
-        <input id="cfgTagline" placeholder="Disiplin, Fisik Prima, Siap Seleksi" />
-
-        <label>Kata-kata Hero / Deskripsi Singkat</label>
-        <input id="cfgHero" placeholder="Pembinaan fisik Binsik, Renang, Atletik & Judo" />
-
-        <label>Nomor WA Admin (awalan 628...)</label>
-        <input id="cfgWA" placeholder="62895707361818" />
-
-        <label>Rekening SeaBank</label>
-        <input id="cfgBank" placeholder="SeaBank a.n. Galih Prakarsa — 901401530329" />
-
-        <div class="row">
-          <button class="primary" onclick="simpanCfg()">Simpan Pengaturan</button>
-          <span id="cfgStatus" class="ok"></span>
-        </div>
-      </section>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Buka Dashboard</button>
+      </form>
+      <p id="pinError" style="color: #b91c1c; font-size: 12px; margin-top: 10px; display: none;">PIN salah, coba lagi.</p>
     </div>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getFirestore, collection, doc, getDoc, setDoc, onSnapshot, query, orderBy
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  <!-- DASHBOARD -->
+  <div class="wrap" id="dashboard" style="display: none;">
+    <div class="card topbar">
+      <div>
+        <h1 class="brand-title">Owner Dashboard</h1>
+        <div class="brand-sub">Prakarsa Sports &middot; Real-Time Firestore</div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <a href="./index.html" class="btn btn-soft">Lihat Web Publik</a>
+        <button class="btn btn-dark" onclick="lockDashboard()">Kunci</button>
+      </div>
+    </div>
 
-    // Ganti isi di bawah ini dengan firebaseConfig milikmu kalau sudah siap
-    const firebaseConfig = {
-  apiKey: "AIzaSyDjopZhZ6GvkW_nUUy9NrC1yB6lyDrXzd8",
-  authDomain: "prakarsa-sports.firebaseapp.com",
-  projectId: "prakarsa-sports",
-  storageBucket: "prakarsa-sports.firebasestorage.app",
-  messagingSenderId: "424996328134",
-  appId: "1:424996328134:web:1eb22af5ff78e84dae3dc7"
-};
+    <div class="stats">
+      <div class="stat"><small>Pendaftar Binsik</small><strong id="statBns">0</strong></div>
+      <div class="stat"><small>Menunggu Verifikasi</small><strong id="statPending">0</strong></div>
+      <div class="stat"><small>Pesanan Shop</small><strong id="statWr">0</strong></div>
+      <div class="stat"><small>Total Omzet</small><strong id="statOmzet" style="font-size: 23px;">Rp 0</strong></div>
+    </div>
 
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('bns', this)">Rekap Binsik (BNS)</button>
+      <button class="tab" onclick="switchTab('wr', this)">Rekap Shop (WR)</button>
+      <button class="tab" onclick="switchTab('cfg', this)">Edit Judul, Profil &amp; WA</button>
+    </div>
 
-    const PIN_BENAR = "668622";
-    const LOCAL_CFG_KEY = "prakarsa_owner_cfg_v1";
-    const LOCAL_BNS_KEY = "prakarsa_bns_v1";
-    const LOCAL_WR_KEY = "prakarsa_wr_v1";
-
-    const DEFAULT_CFG = {
-      title: "Prakarsa Sports",
-      tagline: "Disiplin, Fisik Prima, Siap Seleksi",
-      hero: "Pembinaan fisik Binsik, Renang, Atletik & Judo",
-      waNumber: "62895707361818",
-      bankInfo: "SeaBank a.n. Galih Prakarsa — 901401530329"
-    };
-
-    let db = null;
-    let dataBNS = [];
-    let dataWR = [];
-    let started = false;
-
-    const hasFirebaseConfig = Object.values(firebaseConfig).every(v => v && !String(v).startsWith("ISI_"));
-    if (hasFirebaseConfig) {
-      try {
-        const app = initializeApp(firebaseConfig);
-        db = getFirestore(app);
-      } catch (err) {
-        console.warn("Firebase gagal diinisialisasi:", err);
-      }
-    }
-
-    function applySiteConfig(raw = {}) {
-      try {
-        const cfg = { ...DEFAULT_CFG, ...raw };
-        const cleanWA = String(cfg.waNumber || DEFAULT_CFG.waNumber).replace(/\D/g, "");
-
-        document.querySelectorAll('[data-site-field="title"]').forEach(el => { el.textContent = cfg.title; });
-        document.querySelectorAll('[data-site-field="tagline"]').forEach(el => { el.textContent = cfg.tagline; });
-        document.querySelectorAll('[data-site-field="hero"]').forEach(el => { el.textContent = cfg.hero; });
-        document.querySelectorAll('[data-site-field="bankInfo"]').forEach(el => { el.textContent = cfg.bankInfo; });
-
-        document.querySelectorAll('[data-site-field="waLink"]').forEach(el => {
-          if (el.tagName === "A") {
-            const currentHref = el.getAttribute("href") || "";
-            const textMatch = currentHref.match(/[?&]text=([^&]*)/);
-            const query = textMatch ? `?text=${textMatch[1]}` : "";
-            el.setAttribute("href", `https://wa.me/${cleanWA}${query}`);
-          }
-        });
-
-        window.__PRAKARSA_SITE_CFG__ = { ...cfg, waNumber: cleanWA };
-        localStorage.setItem(LOCAL_CFG_KEY, JSON.stringify({ ...cfg, waNumber: cleanWA }));
-      } catch (err) {
-        console.warn("Gagal menerapkan siteConfig:", err);
-      }
-    }
-
-    window.masukOwner = () => {
-      const val = document.getElementById("pinInput").value.trim();
-      if (val !== PIN_BENAR) {
-        document.getElementById("pinErr").classList.remove("hidden");
-        return;
-      }
-      document.getElementById("pinErr").classList.add("hidden");
-      document.getElementById("gate").classList.add("hidden");
-      document.getElementById("panel").classList.remove("hidden");
-      if (!started) {
-        started = true;
-        muatData();
-      }
-    };
-
-    window.keluarOwner = () => {
-      document.getElementById("panel").classList.add("hidden");
-      document.getElementById("gate").classList.remove("hidden");
-      document.getElementById("pinInput").value = "";
-    };
-
-    window.pindahTab = (tab) => {
-      document.querySelectorAll(".tab").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tab));
-      ["bns", "wr", "cfg"].forEach(name => {
-        document.getElementById("sec-" + name).classList.toggle("hidden", name !== tab);
-      });
-    };
-
-    function isiFormCfg(d = {}) {
-      const cfg = { ...DEFAULT_CFG, ...d };
-      document.getElementById("cfgTitle").value = cfg.title;
-      document.getElementById("cfgTagline").value = cfg.tagline;
-      document.getElementById("cfgHero").value = cfg.hero;
-      document.getElementById("cfgWA").value = cfg.waNumber;
-      document.getElementById("cfgBank").value = cfg.bankInfo;
-      applySiteConfig(cfg);
-    }
-
-    function gambarList(elId, rows, label) {
-      const el = document.getElementById(elId);
-      if (!rows.length) {
-        el.innerHTML = `<p class="muted">Belum ada data ${label}.</p>`;
-        return;
-      }
-      el.innerHTML = rows.map(r => `
-        <div class="item">
-          <div>
-            <div><strong>${r.code || "-"}</strong> · <span class="badge">${r.status || "Baru"}</span></div>
-            <div>${r.name || r.customerName || "-"} (${r.phone || "-"})</div>
-            <div class="muted">${r.packageName || r.address || "-"}</div>
-          </div>
-          <div style="text-align:right;">
-            <strong>Rp ${Number(r.amount || r.total || 0).toLocaleString("id-ID")}</strong>
+    <!-- TAB BINSIK -->
+    <section class="panel active" id="panel-bns">
+      <div class="card">
+        <div class="item-head" style="margin-bottom: 12px;">
+          <h2 style="font-size: 26px;">Pendaftar Binsik (BNS)</h2>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-soft" onclick="shareBnsWa()">Share WA</button>
+            <button class="btn btn-primary" onclick="exportBnsCsv()">Save Dokumen BNS</button>
           </div>
         </div>
-      `).join("");
-    }
+        <div id="bnsList"><p class="muted">Memuat data...</p></div>
+      </div>
+    </section>
 
-    async function muatData() {
-      const badge = document.getElementById("syncBadge");
-      let localCfg = null;
-      try {
-        localCfg = JSON.parse(localStorage.getItem(LOCAL_CFG_KEY) || "null");
-      } catch (_) {
-        localCfg = null;
-      }
-      isiFormCfg(localCfg || DEFAULT_CFG);
+    <!-- TAB SHOP -->
+    <section class="panel" id="panel-wr">
+      <div class="card">
+        <div class="item-head" style="margin-bottom: 12px;">
+          <h2 style="font-size: 26px;">Pesanan Prakarsa Wear (WR)</h2>
+          <button class="btn btn-soft" onclick="exportWrCsv()">Export CSV WR</button>
+        </div>
+        <div id="wrList"><p class="muted">Memuat data...</p></div>
+      </div>
+    </section>
 
-      try {
-        dataBNS = JSON.parse(localStorage.getItem(LOCAL_BNS_KEY) || "[]");
-        dataWR = JSON.parse(localStorage.getItem(LOCAL_WR_KEY) || "[]");
-      } catch (_) {
-        dataBNS = [];
-        dataWR = [];
-      }
-      gambarList("listBNS", dataBNS, "BNS");
-      gambarList("listWR", dataWR, "WR");
+    <!-- TAB CONFIG -->
+    <section class="panel" id="panel-cfg">
+      <div class="card">
+        <h2 style="font-size: 26px; margin-bottom: 12px;">Edit Judul, Profil &amp; WA</h2>
+        <form id="cfgForm">
+          <div class="field">
+            <label for="cfgTitle">Judul Tab Browser</label>
+            <input id="cfgTitle" type="text" placeholder="Prakarsa Sports — Disiplin, Fisik Prima, Siap Seleksi" />
+          </div>
+          <div class="field">
+            <label for="cfgBrand">Nama Brand</label>
+            <input id="cfgBrand" type="text" placeholder="Prakarsa Sports" />
+          </div>
+          <div class="field">
+            <label for="cfgTagline">Tagline</label>
+            <input id="cfgTagline" type="text" placeholder="Disiplin, Fisik Prima, Siap Seleksi" />
+          </div>
+          <div class="field">
+            <label for="cfgHeroTitle">Judul Utama (Hero)</label>
+            <input id="cfgHeroTitle" type="text" placeholder="Siap Seleksi TNI, POLRI, CPNS & Kedinasan" />
+          </div>
+          <div class="field">
+            <label for="cfgHeroDesc">Deskripsi Singkat</label>
+            <textarea id="cfgHeroDesc" rows="3"></textarea>
+          </div>
+          <div class="field">
+            <label for="cfgWa">Nomor WA Admin</label>
+            <input id="cfgWa" type="text" placeholder="6289517925486" />
+          </div>
+          <button type="submit" class="btn btn-primary">Simpan ke Firestore</button>
+        </form>
+      </div>
+    </section>
+  </div>
 
-      if (!db) {
-        badge.textContent = "Mode: Lokal (isi firebaseConfig untuk real-time)";
-        return;
-      }
+  <div class="toast" id="toast">Tersimpan</div>
 
-      badge.textContent = "Mode: Firebase Real-Time Aktif";
-      try {
-        const snapCfg = await getDoc(doc(db, "settings", "siteConfig"));
-        if (snapCfg.exists()) isiFormCfg(snapCfg.data());
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
-        onSnapshot(
-          doc(db, "settings", "siteConfig"),
-          snap => {
-            if (snap.exists()) isiFormCfg(snap.data());
-          },
-          err => console.warn("Listener siteConfig terhenti:", err)
-        );
-
-        onSnapshot(query(collection(db, "registrations_bns"), orderBy("createdAt", "desc")), snap => {
-          dataBNS = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          gambarList("listBNS", dataBNS, "BNS");
-        });
-
-        onSnapshot(query(collection(db, "orders_wr"), orderBy("createdAt", "desc")), snap => {
-          dataWR = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          gambarList("listWR", dataWR, "WR");
-        });
-      } catch (err) {
-        console.error("Sync Firebase error:", err);
-        badge.textContent = "Mode: Fallback Lokal (cek aturan Firestore)";
-      }
-    }
-
-    window.simpanCfg = async () => {
-      const status = document.getElementById("cfgStatus");
-      const payload = {
-        title: document.getElementById("cfgTitle").value.trim() || DEFAULT_CFG.title,
-        tagline: document.getElementById("cfgTagline").value.trim() || DEFAULT_CFG.tagline,
-        hero: document.getElementById("cfgHero").value.trim() || DEFAULT_CFG.hero,
-        waNumber: (document.getElementById("cfgWA").value.trim() || DEFAULT_CFG.waNumber).replace(/\D/g, ""),
-        bankInfo: document.getElementById("cfgBank").value.trim() || DEFAULT_CFG.bankInfo,
-        updatedAt: Date.now()
-      };
-      applySiteConfig(payload);
-
-      if (!db) {
-        status.textContent = "Tersimpan di browser ini.";
-        return;
-      }
-      status.textContent = "Menyimpan...";
-      try {
-        await setDoc(doc(db, "settings", "siteConfig"), payload, { merge: true });
-        status.textContent = "Tersimpan & tersinkron ke Firebase.";
-      } catch (err) {
-        status.textContent = "Tersimpan lokal (cek izin Firestore).";
-      }
+  <script>
+    const OWNER_PIN = "668622";
+    const firebaseConfig = {
+      apiKey: "AIzaSyDjopZhZ6GvkW_nUUy9NrC1yB6lyDrXzd8",
+      authDomain: "prakarsa-sports.firebaseapp.com",
+      projectId: "prakarsa-sports",
+      storageBucket: "prakarsa-sports.firebasestorage.app",
+      messagingSenderId: "424996328134",
+      appId: "1:424996328134:web:1eb22af5ff78e84dae3dc7"
     };
 
-    window.downloadRekap = (tipe) => {
-      const rows = tipe === "bns" ? dataBNS : dataWR;
-      const judul = tipe === "bns" ? "Rekap Pendaftar Binsik (BNS)" : "Rekap Pesanan Shop (WR)";
-      const baris = rows.map(r => `
-        <tr>
-          <td>${r.code || "-"}</td>
-          <td>${r.name || r.customerName || "-"}</td>
-          <td>${r.phone || "-"}</td>
-          <td>Rp ${Number(r.amount || r.total || 0).toLocaleString("id-ID")}</td>
-          <td>${r.status || "-"}</td>
-        </tr>`).join("");
-      const docHTML = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>${judul}</title>
-        <style>body{font-family:sans-serif;padding:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:8px;text-align:left}</style>
-        </head><body><h2>${judul}</h2><table><tr><th>Kode</th><th>Nama</th><th>HP</th><th>Nominal</th><th>Status</th></tr>${baris}</table></body></html>`;
-      const blob = new Blob([docHTML], { type: "text/html" });
-      const url = URL.createObjectURL(blob);
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    let bnsData = [];
+    let wrData = [];
+    let unsubBns = null;
+    let unsubWr = null;
+    let unsubCfg = null;
+
+    const rupiah = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+    const showToast = (msg) => {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    };
+
+    document.getElementById("pinForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (document.getElementById("pinInput").value.trim() === OWNER_PIN) {
+        sessionStorage.setItem("ps_owner_auth", "1");
+        document.getElementById("pinError").style.display = "none";
+        openDashboard();
+      } else {
+        document.getElementById("pinError").style.display = "block";
+      }
+    });
+
+    if (sessionStorage.getItem("ps_owner_auth") === "1") openDashboard();
+
+    function openDashboard() {
+      document.getElementById("lockScreen").style.display = "none";
+      document.getElementById("dashboard").style.display = "block";
+      startListeners();
+    }
+
+    function lockDashboard() {
+      sessionStorage.removeItem("ps_owner_auth");
+      if (unsubBns) unsubBns();
+      if (unsubWr) unsubWr();
+      if (unsubCfg) unsubCfg();
+      document.getElementById("pinInput").value = "";
+      document.getElementById("dashboard").style.display = "none";
+      document.getElementById("lockScreen").style.display = "grid";
+    }
+
+    function switchTab(key, el) {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      el.classList.add("active");
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById("panel-" + key).classList.add("active");
+    }
+
+    function updateStats() {
+      document.getElementById("statBns").textContent = bnsData.length;
+      document.getElementById("statPending").textContent = bnsData.filter(d => (d.status || "").includes("Menunggu")).length;
+      document.getElementById("statWr").textContent = wrData.length;
+      const omzet = bnsData.reduce((s, d) => s + Number(d.amount || 0), 0) + wrData.reduce((s, d) => s + Number(d.amount || 0), 0);
+      document.getElementById("statOmzet").textContent = rupiah(omzet);
+    }
+
+    function startListeners() {
+      unsubBns = db.collection("registrations_bns").orderBy("createdAt", "desc").onSnapshot((snap) => {
+        bnsData = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        renderBns();
+        updateStats();
+      });
+
+      unsubWr = db.collection("orders_wr").orderBy("createdAt", "desc").onSnapshot((snap) => {
+        wrData = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        renderWr();
+        updateStats();
+      });
+
+      unsubCfg = db.collection("settings").doc("siteConfig").onSnapshot((doc) => {
+        if (!doc.exists) return;
+        const d = doc.data();
+        document.getElementById("cfgTitle").value = d.title || "";
+        document.getElementById("cfgBrand").value = d.brandName || "";
+        document.getElementById("cfgTagline").value = d.tagline || "";
+        document.getElementById("cfgHeroTitle").value = d.heroTitle || "";
+        document.getElementById("cfgHeroDesc").value = d.heroDesc || "";
+        document.getElementById("cfgWa").value = d.wa || "";
+      });
+    }
+
+    function renderBns() {
+      const box = document.getElementById("bnsList");
+      if (!bnsData.length) return (box.innerHTML = '<p class="muted">Belum ada pendaftar Binsik.</p>');
+      box.innerHTML = bnsData.map(d => {
+        const isOk = d.status === "Terverifikasi";
+        const phoneClean = String(d.phone || "").replace(/\D/g, "").replace(/^0/, "62");
+        return `
+          <div class="item">
+            <div class="item-head">
+              <span class="code">${d.code || d.id}</span>
+              <span class="badge ${isOk ? "ok" : ""}">${d.status || "Menunggu Verifikasi"}</span>
+            </div>
+            <div class="meta"><strong>${d.name || "-"}</strong> (${d.phone || "-"})</div>
+            <div class="muted">${d.school || "-"} &middot; Target: ${d.target || "-"}</div>
+            <div class="muted">${d.packageName || "-"}</div>
+            <div class="price">${rupiah(d.amount)}</div>
+            <div class="actions">
+              <select onchange="updateStatus('registrations_bns', '${d.id}', this.value)">
+                <option value="Menunggu Verifikasi" ${d.status === "Menunggu Verifikasi" ? "selected" : ""}>Menunggu Verifikasi</option>
+                <option value="Terverifikasi" ${isOk ? "selected" : ""}>Terverifikasi</option>
+                <option value="Ditolak" ${d.status === "Ditolak" ? "selected" : ""}>Ditolak</option>
+              </select>
+              <a class="btn btn-soft" target="_blank" rel="noopener" href="https://wa.me/${phoneClean}?text=${encodeURIComponent(`Halo ${d.name}, pendaftaran Prakarsa Sports dengan kode ${d.code || d.id} sudah kami terima.`)}" >WA Pendaftar</a>
+              <button class="btn btn-danger" onclick="deleteDoc('registrations_bns', '${d.id}')">Hapus</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderWr() {
+      const box = document.getElementById("wrList");
+      if (!wrData.length) return (box.innerHTML = '<p class="muted">Belum ada pesanan Prakarsa Wear.</p>');
+      box.innerHTML = wrData.map(d => {
+        const isOk = d.status === "Selesai";
+        return `
+          <div class="item">
+            <div class="item-head">
+              <span class="code">${d.code || d.id}</span>
+              <span class="badge ${isOk ? "ok" : ""}">${d.status || "Menunggu Pembayaran"}</span>
+            </div>
+            <div class="meta"><strong>${d.name || "-"}</strong> (${d.phone || "-"})</div>
+            <div class="muted">${d.product || "-"} &middot; Size ${d.size || "-"} x ${d.qty || 1}</div>
+            <div class="muted">Alamat: ${d.address || "-"}</div>
+            <div class="price">${rupiah(d.amount)}</div>
+            <div class="actions">
+              <select onchange="updateStatus('orders_wr', '${d.id}', this.value)">
+                <option value="Menunggu Pembayaran" ${d.status === "Menunggu Pembayaran" ? "selected" : ""}>Menunggu Pembayaran</option>
+                <option value="Diproses" ${d.status === "Diproses" ? "selected" : ""}>Diproses</option>
+                <option value="Dikirim" ${d.status === "Dikirim" ? "selected" : ""}>Dikirim</option>
+                <option value="Selesai" ${isOk ? "selected" : ""}>Selesai</option>
+              </select>
+              <button class="btn btn-danger" onclick="deleteDoc('orders_wr', '${d.id}')">Hapus</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    async function updateStatus(col, id, status) {
+      await db.collection(col).doc(id).update({ status });
+      showToast("Status diperbarui");
+    }
+
+    async function deleteDoc(col, id) {
+      if (!confirm("Hapus data " + id + "?")) return;
+      await db.collection(col).doc(id).delete();
+      showToast("Data dihapus");
+    }
+
+    document.getElementById("cfgForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await db.collection("settings").doc("siteConfig").set({
+        title: document.getElementById("cfgTitle").value.trim(),
+        brandName: document.getElementById("cfgBrand").value.trim(),
+        tagline: document.getElementById("cfgTagline").value.trim(),
+        heroTitle: document.getElementById("cfgHeroTitle").value.trim(),
+        heroDesc: document.getElementById("cfgHeroDesc").value.trim(),
+        wa: document.getElementById("cfgWa").value.trim()
+      }, { merge: true });
+      showToast("Pengaturan tersimpan");
+    });
+
+    function shareBnsWa() {
+      const lines = bnsData.map((d, i) => `${i + 1}. ${d.code || d.id} - ${d.name} (${d.status || "Menunggu Verifikasi"}) - ${rupiah(d.amount)}`);
+      const text = "Rekap Pendaftar Binsik Prakarsa Sports:\n" + (lines.join("\n") || "Kosong");
+      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+    }
+
+    function downloadCsv(filename, rows) {
+      const csv = rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
-      a.href = url;
-      a.download = `rekap-${tipe}-prakarsa-sports.html`;
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
       a.click();
-      URL.revokeObjectURL(url);
-    };
+    }
 
-    window.shareRekapWA = (tipe) => {
-      const wa = (document.getElementById("cfgWA").value || DEFAULT_CFG.waNumber).replace(/\D/g, "");
-      const rows = tipe === "bns" ? dataBNS : dataWR;
-      const tag = tipe === "bns" ? "BNS" : "WR";
-      const ringkas = rows.slice(0, 15).map(r => `- ${r.code || "-"} | ${r.name || r.customerName || "-"} | Rp ${Number(r.amount || r.total || 0).toLocaleString("id-ID")}`).join("\n");
-      const teks = encodeURIComponent(`[REKAP ${tag} - PRAKARSA SPORTS]\nTotal data: ${rows.length}\n${ringkas || "Belum ada data"}`);
-      window.open(`https://wa.me/${wa}?text=${teks}`, "_blank", "noopener");
-    };
+    function exportBnsCsv() {
+      downloadCsv("rekap-binsik-prakarsa-sports.csv", [
+        ["Kode", "Nama", "WA", "Asal", "Target", "Paket", "Nominal", "Status"],
+        ...bnsData.map(d => [d.code || d.id, d.name, d.phone, d.school, d.target, d.packageName, d.amount, d.status])
+      ]);
+    }
 
-    // Terapkan cache konfigurasi awal agar tampilan langsung siap
-    try {
-      const cached = JSON.parse(localStorage.getItem(LOCAL_CFG_KEY) || "null");
-      applySiteConfig(cached || DEFAULT_CFG);
-    } catch (_) {
-      applySiteConfig(DEFAULT_CFG);
+    function exportWrCsv() {
+      downloadCsv("rekap-wear-prakarsa-sports.csv", [
+        ["Kode", "Nama", "WA", "Produk", "Size", "Qty", "Alamat", "Nominal", "Status"],
+        ...wrData.map(d => [d.code || d.id, d.name, d.phone, d.product, d.size, d.qty, d.address, d.amount, d.status])
+      ]);
     }
   </script>
 </body>
