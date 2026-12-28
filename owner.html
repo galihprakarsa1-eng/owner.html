@@ -6,7 +6,7 @@
   <title>Owner Dashboard — Prakarsa Sports</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700;800&family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f6f4ef;
@@ -42,16 +42,12 @@
     }
 
     h1, h2, h3, .font-display {
-      font-family: 'Barlow Condensed', sans-serif;
-      letter-spacing: 0.02em;
+      font-family: 'Jost', sans-serif;
+      letter-spacing: -0.01em;
       margin: 0;
     }
 
-    .wrap {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 16px 16px 52px;
-    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 16px 16px 56px; }
 
     .card {
       background: var(--surface);
@@ -71,23 +67,15 @@
       margin-bottom: 14px;
     }
 
-    .brand-title {
-      font-size: 30px;
-      line-height: 1;
-      text-transform: uppercase;
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .brand-title { font-size: 30px; line-height: 1; text-transform: uppercase; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
 
     .btn {
       border: none;
       border-radius: var(--radius-pill);
-      padding: 10px 16px;
+      padding: 10px 15px;
       font-family: 'Poppins', sans-serif;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -102,12 +90,12 @@
     .btn-primary { background: linear-gradient(145deg, var(--orange), #f97316); color: #fff; box-shadow: var(--clay-btn); }
     .btn-dark { background: var(--text); color: #fff; box-shadow: var(--clay-dark); }
     .btn-soft { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
+    .btn-ok { background: var(--ok-bg); color: var(--ok); }
     .btn-danger { background: #fee2e2; color: #b91c1c; }
 
-    /* Stats */
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 12px;
       margin-bottom: 14px;
     }
@@ -119,11 +107,9 @@
       border: 1px solid var(--border);
       box-shadow: var(--clay-shadow);
     }
-
     .stat small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
-    .stat strong { font-family: 'Barlow Condensed', sans-serif; font-size: 30px; line-height: 1.1; color: var(--text); }
+    .stat strong { font-family: 'Jost', sans-serif; font-size: 30px; line-height: 1.1; color: var(--text); }
 
-    /* Tabs */
     .tabs {
       display: flex;
       gap: 8px;
@@ -150,7 +136,6 @@
     .panel { display: none; }
     .panel.active { display: block; }
 
-    /* Item Cards */
     .item {
       background: var(--surface-soft);
       border: 1px solid var(--border);
@@ -168,7 +153,7 @@
       margin-bottom: 6px;
     }
 
-    .code { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700; }
+    .code { font-family: 'Jost', sans-serif; font-size: 22px; font-weight: 700; }
     .badge {
       font-size: 11px;
       font-weight: 700;
@@ -181,7 +166,29 @@
 
     .meta { font-size: 13px; color: var(--text); margin: 2px 0; }
     .muted { font-size: 12px; color: var(--muted); }
-    .price { font-family: 'Barlow Condensed', sans-serif; font-size: 23px; font-weight: 700; color: var(--orange); margin-top: 6px; }
+    .price { font-family: 'Jost', sans-serif; font-size: 23px; font-weight: 700; color: var(--orange); margin-top: 6px; }
+
+    .proof-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .proof-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      max-width: 210px;
+    }
+    .proof-box small { display: block; font-size: 10.5px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .proof-box img {
+      width: 190px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
 
     .actions {
       display: flex;
@@ -190,7 +197,6 @@
       margin-top: 12px;
       align-items: center;
     }
-
     .actions select {
       padding: 8px 12px;
       border-radius: var(--radius-pill);
@@ -201,7 +207,6 @@
       font-weight: 600;
     }
 
-    /* Form */
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; }
     .field input, .field textarea {
@@ -214,18 +219,8 @@
       font-size: 14px;
     }
 
-    /* Lock Screen */
-    .lock-wrap {
-      min-height: 82vh;
-      display: grid;
-      place-items: center;
-      padding: 16px;
-    }
-    .lock-card {
-      width: 100%;
-      max-width: 380px;
-      text-align: center;
-    }
+    .lock-wrap { min-height: 82vh; display: grid; place-items: center; padding: 16px; }
+    .lock-card { width: 100%; max-width: 380px; text-align: center; }
 
     .toast {
       position: fixed;
@@ -243,6 +238,28 @@
       z-index: 99;
     }
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* Print single card mode */
+    .print-card-only { display: none; }
+    @media print {
+      body * { visibility: hidden !important; }
+      #printArea, #printArea * { visibility: visible !important; }
+      #printArea {
+        display: block !important;
+        position: fixed;
+        inset: 0;
+        background: #fff;
+        padding: 24px;
+      }
+      .print-watermark {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        color: #66666e;
+        margin-top: 16px;
+        text-transform: uppercase;
+      }
+    }
   </style>
 </head>
 <body>
@@ -280,12 +297,14 @@
       <div class="stat"><small>Pendaftar Binsik</small><strong id="statBns">0</strong></div>
       <div class="stat"><small>Menunggu Verifikasi</small><strong id="statPending">0</strong></div>
       <div class="stat"><small>Pesanan Shop</small><strong id="statWr">0</strong></div>
+      <div class="stat"><small>Member PS</small><strong id="statMembers">0</strong></div>
       <div class="stat"><small>Total Omzet</small><strong id="statOmzet" style="font-size: 23px;">Rp 0</strong></div>
     </div>
 
     <div class="tabs">
       <button class="tab active" onclick="switchTab('bns', this)">Rekap Binsik (BNS)</button>
       <button class="tab" onclick="switchTab('wr', this)">Rekap Shop (WR)</button>
+      <button class="tab" onclick="switchTab('members', this)">Member PS</button>
       <button class="tab" onclick="switchTab('cfg', this)">Edit Judul, Profil &amp; WA</button>
     </div>
 
@@ -311,6 +330,23 @@
           <button class="btn btn-soft" onclick="exportWrCsv()">Export CSV WR</button>
         </div>
         <div id="wrList"><p class="muted">Memuat data...</p></div>
+      </div>
+    </section>
+
+    <!-- TAB MEMBER PS -->
+    <section class="panel" id="panel-members">
+      <div class="card">
+        <div class="item-head" style="margin-bottom: 12px;">
+          <div>
+            <h2 style="font-size: 26px;">Member Prakarsa Sports</h2>
+            <div class="muted">Arsip tersinkron di Firestore (<code>members_ps</code>) + backup file lokal.</div>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-soft" onclick="exportMembersCsv()">Export CSV Member</button>
+            <button class="btn btn-dark" onclick="exportMembersJson()">Download JSON Backup</button>
+          </div>
+        </div>
+        <div id="membersList"><p class="muted">Memuat data member...</p></div>
       </div>
     </section>
 
@@ -349,6 +385,9 @@
     </section>
   </div>
 
+  <!-- AREA CETAK PDF PER KARTU -->
+  <div class="print-card-only" id="printArea"></div>
+
   <div class="toast" id="toast">Tersimpan</div>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -370,16 +409,19 @@
 
     let bnsData = [];
     let wrData = [];
+    let membersData = [];
     let unsubBns = null;
     let unsubWr = null;
+    let unsubMembers = null;
     let unsubCfg = null;
 
     const rupiah = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     const showToast = (msg) => {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2000);
+      setTimeout(() => t.classList.remove("show"), 2100);
     };
 
     document.getElementById("pinForm").addEventListener("submit", (e) => {
@@ -405,6 +447,7 @@
       sessionStorage.removeItem("ps_owner_auth");
       if (unsubBns) unsubBns();
       if (unsubWr) unsubWr();
+      if (unsubMembers) unsubMembers();
       if (unsubCfg) unsubCfg();
       document.getElementById("pinInput").value = "";
       document.getElementById("dashboard").style.display = "none";
@@ -422,6 +465,7 @@
       document.getElementById("statBns").textContent = bnsData.length;
       document.getElementById("statPending").textContent = bnsData.filter(d => (d.status || "").includes("Menunggu")).length;
       document.getElementById("statWr").textContent = wrData.length;
+      document.getElementById("statMembers").textContent = membersData.length;
       const omzet = bnsData.reduce((s, d) => s + Number(d.amount || 0), 0) + wrData.reduce((s, d) => s + Number(d.amount || 0), 0);
       document.getElementById("statOmzet").textContent = rupiah(omzet);
     }
@@ -439,6 +483,12 @@
         updateStats();
       });
 
+      unsubMembers = db.collection("members_ps").orderBy("joinedAt", "desc").onSnapshot((snap) => {
+        membersData = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        renderMembers();
+        updateStats();
+      });
+
       unsubCfg = db.collection("settings").doc("siteConfig").onSnapshot((doc) => {
         if (!doc.exists) return;
         const d = doc.data();
@@ -451,6 +501,21 @@
       });
     }
 
+    function proofHtml(d) {
+      const boxes = [];
+      if (d.photoUrl) {
+        boxes.push(`<div class="proof-box"><small>Foto Formal</small><a href="${esc(d.photoUrl)}" target="_blank" rel="noopener"><img src="${esc(d.photoUrl)}" loading="lazy" alt="Foto formal" /></a></div>`);
+      }
+      if (d.receiptUrl) {
+        boxes.push(`<div class="proof-box"><small>Struk Pembayaran</small><a href="${esc(d.receiptUrl)}" target="_blank" rel="noopener"><img src="${esc(d.receiptUrl)}" loading="lazy" alt="Struk pembayaran" /></a></div>`);
+      }
+      if (!boxes.length) {
+        const note = d.receiptStatus || d.photoStatus;
+        return note ? `<div class="muted" style="margin-top: 6px;">Bukti: ${esc(note)}</div>` : "";
+      }
+      return `<div class="proof-grid">${boxes.join("")}</div>`;
+    }
+
     function renderBns() {
       const box = document.getElementById("bnsList");
       if (!bnsData.length) return (box.innerHTML = '<p class="muted">Belum ada pendaftar Binsik.</p>');
@@ -460,21 +525,25 @@
         return `
           <div class="item">
             <div class="item-head">
-              <span class="code">${d.code || d.id}</span>
-              <span class="badge ${isOk ? "ok" : ""}">${d.status || "Menunggu Verifikasi"}</span>
+              <span class="code">${esc(d.code || d.id)}</span>
+              <span class="badge ${isOk ? "ok" : ""}">${esc(d.status || "Menunggu Verifikasi")}</span>
             </div>
-            <div class="meta"><strong>${d.name || "-"}</strong> (${d.phone || "-"})</div>
-            <div class="muted">${d.school || "-"} &middot; Target: ${d.target || "-"}</div>
-            <div class="muted">${d.packageName || "-"}</div>
+            <div class="meta"><strong>${esc(d.name || "-")}</strong> (${esc(d.phone || "-")})</div>
+            <div class="muted">${esc(d.school || "-")} &middot; Target: ${esc(d.target || "-")}</div>
+            <div class="muted">${esc(d.packageName || "-")}</div>
+            ${proofHtml(d)}
             <div class="price">${rupiah(d.amount)}</div>
             <div class="actions">
-              <select onchange="updateStatus('registrations_bns', '${d.id}', this.value)">
+              <select onchange="updateStatus('registrations_bns', '${esc(d.id)}', this.value)">
                 <option value="Menunggu Verifikasi" ${d.status === "Menunggu Verifikasi" ? "selected" : ""}>Menunggu Verifikasi</option>
+                <option value="Menunggu Verifikasi Bukti" ${d.status === "Menunggu Verifikasi Bukti" ? "selected" : ""}>Menunggu Verifikasi Bukti</option>
                 <option value="Terverifikasi" ${isOk ? "selected" : ""}>Terverifikasi</option>
                 <option value="Ditolak" ${d.status === "Ditolak" ? "selected" : ""}>Ditolak</option>
               </select>
-              <a class="btn btn-soft" target="_blank" rel="noopener" href="https://wa.me/${phoneClean}?text=${encodeURIComponent(`Halo ${d.name}, pendaftaran Prakarsa Sports dengan kode ${d.code || d.id} sudah kami terima.`)}" >WA Pendaftar</a>
-              <button class="btn btn-danger" onclick="deleteDoc('registrations_bns', '${d.id}')">Hapus</button>
+              <button class="btn btn-ok" onclick="promoteToMember('${esc(d.id)}')">Jadikan Member PS</button>
+              <button class="btn btn-soft" onclick="printCard('bns', '${esc(d.id)}')">Cetak / PDF</button>
+              <a class="btn btn-soft" target="_blank" rel="noopener" href="https://wa.me/${phoneClean}?text=${encodeURIComponent(`Halo ${d.name || ""}, pendaftaran Prakarsa Sports dengan kode ${d.code || d.id} sudah kami terima.`)}">WA Pendaftar</a>
+              <button class="btn btn-danger" onclick="deleteDoc('registrations_bns', '${esc(d.id)}')">Hapus</button>
             </div>
           </div>`;
       }).join("");
@@ -485,27 +554,94 @@
       if (!wrData.length) return (box.innerHTML = '<p class="muted">Belum ada pesanan Prakarsa Wear.</p>');
       box.innerHTML = wrData.map(d => {
         const isOk = d.status === "Selesai";
+        const phoneClean = String(d.phone || "").replace(/\D/g, "").replace(/^0/, "62");
         return `
           <div class="item">
             <div class="item-head">
-              <span class="code">${d.code || d.id}</span>
-              <span class="badge ${isOk ? "ok" : ""}">${d.status || "Menunggu Pembayaran"}</span>
+              <span class="code">${esc(d.code || d.id)}</span>
+              <span class="badge ${isOk ? "ok" : ""}">${esc(d.status || "Menunggu Pembayaran")}</span>
             </div>
-            <div class="meta"><strong>${d.name || "-"}</strong> (${d.phone || "-"})</div>
-            <div class="muted">${d.product || "-"} &middot; Size ${d.size || "-"} x ${d.qty || 1}</div>
-            <div class="muted">Alamat: ${d.address || "-"}</div>
+            <div class="meta"><strong>${esc(d.name || "-")}</strong> (${esc(d.phone || "-")})</div>
+            <div class="muted">${esc(d.product || "-")} &middot; Size ${esc(d.size || "-")} x ${esc(d.qty || 1)}</div>
+            <div class="muted">Alamat: ${esc(d.address || "-")}</div>
+            ${proofHtml(d)}
             <div class="price">${rupiah(d.amount)}</div>
             <div class="actions">
-              <select onchange="updateStatus('orders_wr', '${d.id}', this.value)">
+              <select onchange="updateStatus('orders_wr', '${esc(d.id)}', this.value)">
                 <option value="Menunggu Pembayaran" ${d.status === "Menunggu Pembayaran" ? "selected" : ""}>Menunggu Pembayaran</option>
+                <option value="Menunggu Verifikasi Bukti" ${d.status === "Menunggu Verifikasi Bukti" ? "selected" : ""}>Menunggu Verifikasi Bukti</option>
                 <option value="Diproses" ${d.status === "Diproses" ? "selected" : ""}>Diproses</option>
                 <option value="Dikirim" ${d.status === "Dikirim" ? "selected" : ""}>Dikirim</option>
                 <option value="Selesai" ${isOk ? "selected" : ""}>Selesai</option>
               </select>
-              <button class="btn btn-danger" onclick="deleteDoc('orders_wr', '${d.id}')">Hapus</button>
+              <button class="btn btn-soft" onclick="printCard('wr', '${esc(d.id)}')">Cetak / PDF</button>
+              <a class="btn btn-soft" target="_blank" rel="noopener" href="https://wa.me/${phoneClean}?text=${encodeURIComponent(`Halo ${d.name || ""}, pesanan Prakarsa Wear ${d.code || d.id} sedang kami proses.`)}">WA Pembeli</a>
+              <button class="btn btn-danger" onclick="deleteDoc('orders_wr', '${esc(d.id)}')">Hapus</button>
             </div>
           </div>`;
       }).join("");
+    }
+
+    function renderMembers() {
+      const box = document.getElementById("membersList");
+      if (!membersData.length) return (box.innerHTML = '<p class="muted">Belum ada Member PS tersimpan. Klik "Jadikan Member PS" di tab Rekap Binsik.</p>');
+      box.innerHTML = membersData.map(m => `
+        <div class="item">
+          <div class="item-head">
+            <span class="code">${esc(m.code || m.id)}</span>
+            <span class="badge ok">Member Aktif</span>
+          </div>
+          <div class="meta"><strong>${esc(m.name || "-")}</strong> (${esc(m.phone || "-")})</div>
+          <div class="muted">${esc(m.school || "-")} &middot; Target: ${esc(m.target || "-")}</div>
+          <div class="muted">${esc(m.packageName || "-")}</div>
+          ${proofHtml(m)}
+          <div class="actions">
+            <button class="btn btn-soft" onclick="printCard('member', '${esc(m.id)}')">Cetak / PDF</button>
+            <button class="btn btn-danger" onclick="deleteDoc('members_ps', '${esc(m.id)}')">Hapus Member</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function promoteToMember(id) {
+      const d = bnsData.find(x => x.id === id);
+      if (!d) return;
+      const memberId = "MBR-" + (d.code || id);
+      await db.collection("members_ps").doc(memberId).set({
+        code: d.code || id,
+        sourceCollection: "registrations_bns",
+        name: d.name || "",
+        phone: d.phone || "",
+        school: d.school || "",
+        target: d.target || "",
+        packageName: d.packageName || "",
+        amount: Number(d.amount || 0),
+        photoUrl: d.photoUrl || "",
+        receiptUrl: d.receiptUrl || "",
+        joinedAt: Date.now()
+      }, { merge: true });
+      await db.collection("registrations_bns").doc(id).update({ status: "Terverifikasi" });
+      showToast("Masuk ke Member PS!");
+    }
+
+    function printCard(kind, id) {
+      const pool = kind === "bns" ? bnsData : kind === "wr" ? wrData : membersData;
+      const d = pool.find(x => x.id === id);
+      if (!d) return;
+      const area = document.getElementById("printArea");
+      area.innerHTML = `
+        <h1 style="font-size:32px;text-transform:uppercase;">Prakarsa Sports · Arsip Resmi</h1>
+        <p style="font-size:18px;font-weight:700;color:#ea580c;margin:8px 0;">${esc(d.code || d.id)}</p>
+        <p><strong>Nama:</strong> ${esc(d.name || "-")} (${esc(d.phone || "-")})</p>
+        <p><strong>Detail:</strong> ${esc(d.packageName || d.product || "-")}</p>
+        ${d.school ? `<p><strong>Asal / Target:</strong> ${esc(d.school)} · ${esc(d.target || "-")}</p>` : ""}
+        ${d.address ? `<p><strong>Alamat:</strong> ${esc(d.address)} · Size ${esc(d.size || "-")} x ${esc(d.qty || 1)}</p>` : ""}
+        <p><strong>Nominal:</strong> ${rupiah(d.amount)}</p>
+        <p><strong>Status:</strong> ${esc(d.status || "Member Aktif")}</p>
+        ${proofHtml(d)}
+        <div class="print-watermark">PRAKARSA WEAR · OFFICIAL · SEABANK 901401530329</div>
+      `;
+      window.print();
     }
 
     async function updateStatus(col, id, status) {
@@ -538,27 +674,43 @@
       window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
     }
 
-    function downloadCsv(filename, rows) {
-      const csv = rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = filename;
       a.click();
     }
 
+    function downloadCsv(filename, rows) {
+      const csv = rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+      downloadFile(filename, csv, "text/csv;charset=utf-8;");
+    }
+
     function exportBnsCsv() {
       downloadCsv("rekap-binsik-prakarsa-sports.csv", [
-        ["Kode", "Nama", "WA", "Asal", "Target", "Paket", "Nominal", "Status"],
-        ...bnsData.map(d => [d.code || d.id, d.name, d.phone, d.school, d.target, d.packageName, d.amount, d.status])
+        ["Kode", "Nama", "WA", "Asal", "Target", "Paket", "Nominal", "Status", "FotoURL", "StrukURL"],
+        ...bnsData.map(d => [d.code || d.id, d.name, d.phone, d.school, d.target, d.packageName, d.amount, d.status, d.photoUrl || "", d.receiptUrl || ""])
       ]);
     }
 
     function exportWrCsv() {
       downloadCsv("rekap-wear-prakarsa-sports.csv", [
-        ["Kode", "Nama", "WA", "Produk", "Size", "Qty", "Alamat", "Nominal", "Status"],
-        ...wrData.map(d => [d.code || d.id, d.name, d.phone, d.product, d.size, d.qty, d.address, d.amount, d.status])
+        ["Kode", "Nama", "WA", "Produk", "Size", "Qty", "Alamat", "Nominal", "Status", "StrukURL"],
+        ...wrData.map(d => [d.code || d.id, d.name, d.phone, d.product, d.size, d.qty, d.address, d.amount, d.status, d.receiptUrl || ""])
       ]);
+    }
+
+    function exportMembersCsv() {
+      downloadCsv("member-prakarsa-sports.csv", [
+        ["Kode", "Nama", "WA", "Asal", "Target", "Paket", "Nominal", "FotoURL", "StrukURL"],
+        ...membersData.map(m => [m.code || m.id, m.name, m.phone, m.school, m.target, m.packageName, m.amount, m.photoUrl || "", m.receiptUrl || ""])
+      ]);
+    }
+
+    function exportMembersJson() {
+      downloadFile("backup-member-prakarsa-sports.json", JSON.stringify(membersData, null, 2), "application/json");
+      showToast("JSON backup diunduh");
     }
   </script>
 </body>
