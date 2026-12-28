@@ -945,6 +945,58 @@
     }
   });
 })();
+</script> 
+<script>
+(function () {
+  function attachProfilePhotoSave() {
+    const cfgForm = document.getElementById("cfgForm");
+    const urlInput = document.getElementById("ownerProfilePhotoUrl");
+    const preview = document.getElementById("ownerProfilePhotoPreview");
+    const statusEl = document.getElementById("ownerProfilePhotoStatus");
+
+    if (!cfgForm || !urlInput) return;
+    if (cfgForm.dataset.profilePhotoBound === "1") return;
+    cfgForm.dataset.profilePhotoBound = "1";
+
+    cfgForm.addEventListener("submit", async function () {
+      const photoUrl = (urlInput.value || "").trim();
+      if (!photoUrl) return;
+
+      try {
+        if (typeof db !== "undefined" && db && typeof db.collection === "function") {
+          // Sesuaikan path koleksi/dokumen jika di owner.html pakai nama berbeda
+          await db.collection("siteConfig").doc("main").set(
+            {
+              profilePhotoUrl: photoUrl,
+              updatedAt: new Date().toISOString()
+            },
+            { merge: true }
+          );
+          if (statusEl) {
+            statusEl.textContent = "Tersimpan ke Cloudinary & Firestore.";
+          }
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = "Foto terunggah, cek aturan/path Firestore.";
+        }
+      }
+    });
+
+    // Tampilkan preview jika URL sudah ada saat form dibuka
+    if (preview && urlInput.value) {
+      preview.src = urlInput.value;
+      preview.style.display = "block";
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", attachProfilePhotoSave);
+  } else {
+    attachProfilePhotoSave();
+  }
+})();
 </script>
+
 </body>
 </html>
