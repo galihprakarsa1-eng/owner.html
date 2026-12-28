@@ -98,6 +98,15 @@
     .badge.ok { background: var(--ok-bg); color: var(--ok); }
     .meta { font-size: 13px; color: var(--text); margin: 2px 0; }
     .muted { font-size: 12px; color: var(--muted); }
+    .notice-warn {
+      background: var(--warn-bg);
+      color: #92400e;
+      border: 1px solid #f5d08a;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 11.5px;
+      margin-bottom: 12px;
+    }
     .price { font-family: 'Jost', sans-serif; font-size: 23px; font-weight: 700; color: var(--orange); margin-top: 6px; }
 
     .proof-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
@@ -252,14 +261,21 @@
 
         <div class="card">
           <h2 style="font-size: 24px; margin-bottom: 10px;">Tambah / Edit Produk Shop</h2>
+          <div class="notice-warn">Storage Firebase belum aktif (Spark). Pakai <strong>URL Foto</strong> (mis. link gambar repo GitHub/Netlify) agar foto produk tampil.</div>
           <form id="productForm">
             <input type="hidden" id="prodId" />
             <div class="field"><label for="prodName">Nama Produk</label><input id="prodName" type="text" required placeholder="Jersey #WEBORNTOWIN" /></div>
             <div class="field"><label for="prodPrice">Harga (Angka)</label><input id="prodPrice" type="number" required placeholder="135000" /></div>
             <div class="field"><label for="prodDiscount">Badge Diskon (Opsional)</label><input id="prodDiscount" type="text" placeholder="NEW / Hemat 15rb" /></div>
             <div class="field"><label for="prodDesc">Deskripsi</label><textarea id="prodDesc" rows="2"></textarea></div>
-            <div class="field"><label for="prodPhoto">Foto Produk (Kompres HD)</label><input id="prodPhoto" type="file" accept="image/*" /></div>
-            <div class="field"><label for="prodUrl">Atau URL Foto Produk</label><input id="prodUrl" type="url" placeholder="https://..." /></div>
+            <div class="field">
+              <label for="prodUrl">URL Foto Produk (Wajib jika tanpa Storage)</label>
+              <input id="prodUrl" type="url" placeholder="https://... (link gambar aktif)" />
+            </div>
+            <div class="field">
+              <label for="prodPhoto">File Galeri (Hanya peringatan bila Storage nonaktif)</label>
+              <input id="prodPhoto" type="file" accept="image/*" onchange="warnStorageDisabled(this)" />
+            </div>
             <div class="actions">
               <button type="submit" class="btn btn-primary">Simpan Produk</button>
               <button type="button" class="btn btn-soft" onclick="resetProductForm()">Batal</button>
@@ -293,6 +309,7 @@
 
       <div class="card">
         <h2 style="font-size: 24px; margin-bottom: 10px;">Tambah / Edit Data Alumni</h2>
+        <div class="notice-warn">Storage Firebase belum aktif (Spark). Isi <strong>URL Foto Alumni</strong> agar foto tampil di Owner &amp; Web Publik.</div>
         <form id="alumniForm">
           <input type="hidden" id="alumniId" />
           <div class="grid-2">
@@ -301,9 +318,12 @@
           </div>
           <div class="grid-2">
             <div class="field"><label for="alumniInst">Instansi Terpilih</label><select id="alumniInst"></select></div>
-            <div class="field"><label for="alumniPhoto">Foto Alumni (Kompres HD)</label><input id="alumniPhoto" type="file" accept="image/*" /></div>
+            <div class="field"><label for="alumniUrl">URL Foto Alumni</label><input id="alumniUrl" type="url" placeholder="https://... (link gambar aktif)" /></div>
           </div>
-          <div class="field"><label for="alumniUrl">Atau URL Foto Alumni</label><input id="alumniUrl" type="url" placeholder="https://..." /></div>
+          <div class="field">
+            <label for="alumniPhoto">File Galeri (Hanya peringatan bila Storage nonaktif)</label>
+            <input id="alumniPhoto" type="file" accept="image/*" onchange="warnStorageDisabled(this)" />
+          </div>
           <div class="actions">
             <button type="submit" class="btn btn-primary">Simpan Alumni</button>
             <button type="button" class="btn btn-soft" onclick="resetAlumniForm()">Batal</button>
@@ -339,7 +359,6 @@
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 
   <script>
     const OWNER_PIN = "668622";
@@ -354,7 +373,6 @@
 
     firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
-    const storage = firebase.storage ? firebase.storage() : null;
 
     let bnsData = [], wrData = [], membersData = [], programsData = [], productsData = [], alumniData = [];
     let alumniInstitutions = ["IPDN", "STTD", "TNI", "POLRI", "CPNS"];
@@ -366,8 +384,14 @@
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2100);
+      setTimeout(() => t.classList.remove("show"), 2600);
     };
+
+    function warnStorageDisabled(input) {
+      if (input.files && input.files.length) {
+        showToast("Storage nonaktif: isi kolom URL Foto agar gambar tersimpan.");
+      }
+    }
 
     document.getElementById("pinForm").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -452,36 +476,6 @@
         }
         renderInstUI();
       }));
-    }
-
-    async function compressImageHD(file, maxSide = 1200, quality = 0.84) {
-      if (!file || !file.type.startsWith("image/")) return file;
-      const bitmap = await createImageBitmap(file);
-      const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.round(bitmap.width * scale);
-      canvas.height = Math.round(bitmap.height * scale);
-      const ctx = canvas.getContext("2d", { alpha: false });
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = "high";
-      ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-      bitmap.close();
-      const blob = await new Promise((res) => canvas.toBlob((b) => res(b || file), "image/jpeg", quality));
-      return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" });
-    }
-
-    async function uploadPhotoIfNeeded(inputId, folder, fallbackUrl) {
-      const file = document.getElementById(inputId).files?.[0];
-      if (!file) return fallbackUrl || "";
-      const compressed = await compressImageHD(file, 1200, 0.84);
-      if (!storage) return fallbackUrl || "";
-      try {
-        const ref = storage.ref().child(`${folder}/${Date.now()}-${compressed.name}`);
-        await ref.put(compressed, { contentType: "image/jpeg" });
-        return await ref.getDownloadURL();
-      } catch (_) {
-        return fallbackUrl || "";
-      }
     }
 
     function proofHtml(d) {
@@ -569,7 +563,6 @@
       `).join("");
     }
 
-    // Program CRUD
     document.getElementById("programForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const id = document.getElementById("progId").value || ("PRG-" + Date.now());
@@ -611,12 +604,10 @@
       `).join("");
     }
 
-    // Product CRUD
     document.getElementById("productForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const id = document.getElementById("prodId").value || ("PRD-" + Date.now());
-      const fallbackUrl = document.getElementById("prodUrl").value.trim();
-      const imageUrl = await uploadPhotoIfNeeded("prodPhoto", "uploads/products", fallbackUrl);
+      const imageUrl = document.getElementById("prodUrl").value.trim();
       await db.collection("products").doc(id).set({
         name: document.getElementById("prodName").value.trim(),
         price: Number(document.getElementById("prodPrice").value || 0),
@@ -627,7 +618,7 @@
         createdAt: Date.now()
       }, { merge: true });
       resetProductForm();
-      showToast("Produk tersimpan");
+      showToast(imageUrl ? "Produk & foto URL tersimpan" : "Produk tersimpan (tanpa foto)");
     });
 
     function editProduct(id) {
@@ -649,7 +640,7 @@
         <div class="item">
           <div class="item-head"><span class="code">${esc(p.name)}</span><span class="badge ok">${rupiah(p.price)}</span></div>
           <div class="muted">${esc(p.desc || "")} ${p.discountLabel ? `· <strong>${esc(p.discountLabel)}</strong>` : ""}</div>
-          ${p.imageUrl ? `<div class="proof-grid"><div class="proof-box"><img src="${esc(p.imageUrl)}" loading="lazy" alt="${esc(p.name)}" /></div></div>` : ""}
+          ${p.imageUrl ? `<div class="proof-grid"><div class="proof-box"><img src="${esc(p.imageUrl)}" loading="lazy" alt="${esc(p.name)}" /></div></div>` : `<div class="muted">Belum ada URL foto</div>`}
           <div class="actions">
             <button class="btn btn-soft" onclick="editProduct('${esc(p.id)}')">Edit</button>
             <button class="btn btn-danger" onclick="deleteDoc('products', '${esc(p.id)}')">Hapus</button>
@@ -658,7 +649,6 @@
       `).join("");
     }
 
-    // Alumni & Institutions CRUD
     function renderInstUI() {
       document.getElementById("instChips").innerHTML = alumniInstitutions.map(inst => `
         <span class="inst-chip">${esc(inst)} <button type="button" onclick="removeInstitution('${esc(inst)}')">×</button></span>
@@ -686,8 +676,7 @@
     document.getElementById("alumniForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const id = document.getElementById("alumniId").value || ("ALM-" + Date.now());
-      const fallbackUrl = document.getElementById("alumniUrl").value.trim();
-      const photoUrl = await uploadPhotoIfNeeded("alumniPhoto", "uploads/alumni", fallbackUrl);
+      const photoUrl = document.getElementById("alumniUrl").value.trim();
       await db.collection("alumni").doc(id).set({
         fullName: document.getElementById("alumniName").value.trim(),
         gradYear: Number(document.getElementById("alumniYear").value || 2026),
@@ -696,7 +685,7 @@
         updatedAt: Date.now()
       }, { merge: true });
       resetAlumniForm();
-      showToast("Alumni tersimpan");
+      showToast(photoUrl ? "Alumni & foto URL tersimpan" : "Alumni tersimpan (tanpa foto)");
     });
 
     function editAlumni(id) {
@@ -716,7 +705,7 @@
       box.innerHTML = alumniData.map(a => `
         <div class="item">
           <div class="item-head"><span class="code">${esc(a.fullName)}</span><span class="badge ok">${esc(a.institution || "-")} · ${esc(a.gradYear || "-")}</span></div>
-          ${a.photoUrl ? `<div class="proof-grid"><div class="proof-box"><img src="${esc(a.photoUrl)}" loading="lazy" alt="${esc(a.fullName)}" /></div></div>` : ""}
+          ${a.photoUrl ? `<div class="proof-grid"><div class="proof-box"><img src="${esc(a.photoUrl)}" loading="lazy" alt="${esc(a.fullName)}" /></div></div>` : `<div class="muted">Belum ada URL foto</div>`}
           <div class="actions">
             <button class="btn btn-soft" onclick="editAlumni('${esc(a.id)}')">Edit</button>
             <button class="btn btn-danger" onclick="deleteDoc('alumni', '${esc(a.id)}')">Hapus</button>
