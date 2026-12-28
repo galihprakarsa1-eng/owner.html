@@ -27,10 +27,7 @@
       --radius-pill: 999px;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       margin: 0;
@@ -42,21 +39,14 @@
       overflow-x: hidden;
     }
 
-    /* Jost untuk H1-H3 & judul bagian */
     h1, h2, h3, .font-display {
       font-family: 'Jost', sans-serif;
       letter-spacing: -0.01em;
       margin: 0;
     }
 
-    /* Word reveal helper */
-    .split-word {
-      display: inline-block;
-      margin-right: 0.22em;
-      will-change: transform, opacity;
-    }
+    .split-word { display: inline-block; margin-right: 0.22em; will-change: transform, opacity; }
 
-    /* Watermark resmi Prakarsa Wear dengan Montserrat */
     .official-watermark {
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
@@ -68,7 +58,6 @@
       display: inline-block;
     }
 
-    /* Sticky Top Nav */
     .topbar {
       position: sticky;
       top: 0;
@@ -87,13 +76,7 @@
       gap: 10px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
 
     .brand-badge {
       width: 38px;
@@ -110,19 +93,8 @@
       flex-shrink: 0;
     }
 
-    .brand-text strong {
-      display: block;
-      font-family: 'Jost', sans-serif;
-      font-size: 19px;
-      line-height: 1;
-      text-transform: uppercase;
-    }
-
-    .brand-text span {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 500;
-    }
+    .brand-text strong { display: block; font-family: 'Jost', sans-serif; font-size: 19px; line-height: 1; text-transform: uppercase; }
+    .brand-text span { font-size: 11px; color: var(--muted); font-weight: 500; }
 
     .btn-wa-top {
       background: var(--surface);
@@ -134,13 +106,9 @@
       font-weight: 600;
       text-decoration: none;
       box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.12), inset 0 1px 0 #fff;
-      transition: transform 0.15s ease;
       white-space: nowrap;
     }
 
-    .btn-wa-top:active { transform: scale(0.96); }
-
-    /* Horizontal Slide Tabs */
     .slide-nav {
       max-width: 960px;
       margin: 14px auto 0;
@@ -163,24 +131,11 @@
       cursor: pointer;
       white-space: nowrap;
       box-shadow: 0 4px 10px -6px rgba(0,0,0,0.12), inset 0 1px 0 #fff;
-      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
     }
+    .nav-pill.active { background: var(--text); color: #fff; border-color: var(--text); box-shadow: var(--clay-dark); }
 
-    .nav-pill.active {
-      background: var(--text);
-      color: #fff;
-      border-color: var(--text);
-      box-shadow: var(--clay-dark);
-    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 16px 16px 48px; }
 
-    /* Main Container */
-    .wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 16px 16px 48px;
-    }
-
-    /* Horizontal Scroll-Snap Deck */
     .deck {
       display: flex;
       overflow-x: auto;
@@ -195,12 +150,12 @@
     .slide {
       flex: 0 0 100%;
       scroll-snap-align: start;
+      scroll-snap-stop: always;
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
 
-    /* Clay Cards */
     .card {
       background: var(--surface);
       border-radius: var(--radius-lg);
@@ -209,29 +164,11 @@
       box-shadow: var(--clay-shadow);
     }
 
-    .card-gold {
-      background: linear-gradient(145deg, #fffdf7, var(--gold-soft));
-      border: 1px solid #f2e1b6;
-    }
+    .card-gold { background: linear-gradient(145deg, #fffdf7, var(--gold-soft)); border: 1px solid #f2e1b6; }
 
-    .hero-flex {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .hero-content {
-      flex: 1 1 280px;
-    }
-
-    .lottie-box {
-      width: 120px;
-      height: 120px;
-      flex-shrink: 0;
-      margin: 0 auto;
-    }
+    .hero-flex { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .hero-content { flex: 1 1 280px; }
+    .lottie-box { width: 120px; height: 120px; flex-shrink: 0; margin: 0 auto; }
 
     .eyebrow {
       display: inline-block;
@@ -244,25 +181,9 @@
       margin-bottom: 6px;
     }
 
-    .hero-title {
-      font-size: 34px;
-      line-height: 1.08;
-      text-transform: uppercase;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
-    .hero-sub {
-      font-size: 14px;
-      color: var(--muted);
-      margin: 0 0 18px;
-    }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .hero-title { font-size: 34px; line-height: 1.08; text-transform: uppercase; color: var(--text); margin-bottom: 8px; }
+    .hero-sub { font-size: 14px; color: var(--muted); margin: 0 0 18px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .btn {
       border: none;
@@ -279,45 +200,16 @@
       text-decoration: none;
       transition: transform 0.14s ease, opacity 0.14s ease;
     }
-
     .btn:active { transform: scale(0.96); }
     .btn:disabled { opacity: 0.65; cursor: not-allowed; }
 
-    .btn-primary {
-      background: linear-gradient(145deg, var(--orange), #f97316);
-      color: #fff;
-      box-shadow: var(--clay-btn);
-    }
+    .btn-primary { background: linear-gradient(145deg, var(--orange), #f97316); color: #fff; box-shadow: var(--clay-btn); }
+    .btn-dark { background: var(--text); color: #fff; box-shadow: var(--clay-dark); }
+    .btn-soft { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
 
-    .btn-dark {
-      background: var(--text);
-      color: #fff;
-      box-shadow: var(--clay-dark);
-    }
+    .bank-number { font-family: 'Jost', sans-serif; font-size: 26px; font-weight: 700; color: var(--text); margin: 4px 0 12px; letter-spacing: 0.04em; }
 
-    .btn-soft {
-      background: var(--surface-soft);
-      color: var(--text);
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 10px -6px rgba(0,0,0,0.12), inset 0 1px 0 #fff;
-    }
-
-    /* Payment Box */
-    .bank-number {
-      font-family: 'Jost', sans-serif;
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--text);
-      margin: 4px 0 12px;
-      letter-spacing: 0.04em;
-    }
-
-    /* Grid for Programs & Products */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
 
     .mini-card {
       background: var(--surface-soft);
@@ -326,23 +218,12 @@
       border: 1px solid var(--border);
       box-shadow: inset 0 2px 0 rgba(255,255,255,0.8);
     }
-
-    .mini-card h3 {
-      font-size: 20px;
-      margin-bottom: 4px;
-      color: var(--text);
-    }
-
-    .mini-card p {
-      margin: 0;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
+    .mini-card h3 { font-size: 20px; margin-bottom: 4px; color: var(--text); }
+    .mini-card p { margin: 0; font-size: 12.5px; color: var(--muted); }
 
     .tag-pill {
       display: inline-block;
       margin-top: 10px;
-      font-family: 'Poppins', sans-serif;
       font-size: 11px;
       font-weight: 600;
       padding: 4px 10px;
@@ -352,31 +233,11 @@
       color: var(--orange);
     }
 
-    /* Forms */
-    .section-title {
-      font-size: 28px;
-      line-height: 1.1;
-      margin-bottom: 4px;
-    }
+    .section-title { font-size: 28px; line-height: 1.1; margin-bottom: 4px; }
+    .section-desc { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
 
-    .section-desc {
-      font-size: 13px;
-      color: var(--muted);
-      margin: 0 0 16px;
-    }
-
-    .field {
-      margin-bottom: 13px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 5px;
-    }
-
+    .field { margin-bottom: 13px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
     .field input, .field select, .field textarea {
       width: 100%;
       padding: 12px 14px;
@@ -387,15 +248,20 @@
       font-family: 'Poppins', sans-serif;
       font-size: 14px;
       outline: none;
-      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .field input:focus, .field select:focus, .field textarea:focus {
-      border-color: var(--orange);
-      background: #fff;
+    .upload-meta { font-size: 11.5px; color: var(--muted); margin-top: 5px; }
+    .upload-preview {
+      display: none;
+      margin-top: 8px;
+      width: 100%;
+      max-height: 190px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
     }
+    .upload-preview.show { display: block; }
 
-    /* Result Box */
     .result-box {
       display: none;
       margin-top: 16px;
@@ -404,24 +270,10 @@
       background: linear-gradient(145deg, #fffaf5, #fff2e6);
       border: 1px solid #f7d3b4;
     }
-
     .result-box.show { display: block; }
+    .result-code { font-family: 'Jost', sans-serif; font-size: 24px; font-weight: 800; color: var(--orange-dark); margin: 0; }
+    .result-meta { font-size: 13px; color: var(--text); margin: 4px 0 12px; }
 
-    .result-code {
-      font-family: 'Jost', sans-serif;
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--orange-dark);
-      margin: 0;
-    }
-
-    .result-meta {
-      font-size: 13px;
-      color: var(--text);
-      margin: 4px 0 12px;
-    }
-
-    /* Shop Product Card */
     .product-card {
       background: var(--surface-soft);
       border-radius: var(--radius-md);
@@ -432,20 +284,9 @@
       justify-content: space-between;
       gap: 10px;
     }
+    .product-price { font-family: 'Jost', sans-serif; font-size: 22px; font-weight: 700; color: var(--orange); }
 
-    .product-price {
-      font-family: 'Jost', sans-serif;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--orange);
-    }
-
-    footer {
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      padding-top: 10px;
-    }
+    footer { text-align: center; font-size: 12px; color: var(--muted); padding-top: 10px; }
 
     .toast {
       position: fixed;
@@ -463,10 +304,7 @@
       transition: transform 0.2s ease, opacity 0.2s ease;
       z-index: 100;
     }
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
   </style>
 </head>
 <body>
@@ -571,7 +409,7 @@
         <div class="card js-reveal">
           <span class="eyebrow">Formulir Online</span>
           <h2 class="section-title js-word-reveal">Pendaftaran Binsik</h2>
-          <p class="section-desc">Isi data singkat, kode pendaftaran tersimpan otomatis, lalu kirim konfirmasi WA.</p>
+          <p class="section-desc">Isi data singkat, foto/struk dikompres otomatis tetap HD, lalu simpan &amp; konfirmasi WA.</p>
 
           <form id="bnsForm">
             <div class="field">
@@ -612,6 +450,18 @@
                 <option value="Fleksibel (Konfirmasi Admin)">Fleksibel (Konfirmasi Admin)</option>
               </select>
             </div>
+            <div class="field">
+              <label for="bnsPhoto">Upload Foto Formal (Opsional, Kompres Otomatis HD)</label>
+              <input id="bnsPhoto" type="file" accept="image/*" />
+              <div class="upload-meta" id="bnsPhotoMeta">Maks. sisi 1200px, kualitas 0.84 (tetap tajam).</div>
+              <img id="bnsPhotoPreview" class="upload-preview" alt="Preview foto formal" />
+            </div>
+            <div class="field">
+              <label for="bnsReceipt">Upload Struk Pembayaran (Opsional, Kompres Otomatis HD)</label>
+              <input id="bnsReceipt" type="file" accept="image/*" />
+              <div class="upload-meta" id="bnsReceiptMeta">Maks. sisi 1440px, kualitas 0.82 agar nominal tetap jelas.</div>
+              <img id="bnsReceiptPreview" class="upload-preview" alt="Preview struk pembayaran Binsik" />
+            </div>
             <button type="submit" class="btn btn-primary" id="bnsSubmitBtn" style="width: 100%;">
               Buat Kode &amp; Simpan Pendaftaran
             </button>
@@ -620,9 +470,10 @@
           <div class="result-box" id="bnsResult">
             <p class="result-code" id="bnsResultCode">BNS-2026-0000</p>
             <p class="result-meta" id="bnsResultMeta">Total: Rp 0</p>
-            <a id="bnsWaLink" class="btn btn-dark" href="#" target="_blank" rel="noopener" style="width: 100%;">
-              Kirim Konfirmasi WA
-            </a>
+            <div class="cta-row">
+              <button type="button" class="btn btn-soft" onclick="saveReceiptPng('bns')" style="flex: 1 1 160px;">Simpan Struk (PNG)</button>
+              <a id="bnsWaLink" class="btn btn-dark" href="#" target="_blank" rel="noopener" style="flex: 1 1 180px;">Kirim Konfirmasi WA</a>
+            </div>
           </div>
         </div>
       </section>
@@ -691,6 +542,12 @@
               <label for="wrAddress">Alamat Pengiriman / Ambil di Tempat</label>
               <input id="wrAddress" type="text" placeholder="Kota / Kecamatan atau Ambil di Lokasi" required />
             </div>
+            <div class="field">
+              <label for="wrReceipt">Upload Struk Pembayaran (Opsional, Kompres Otomatis HD)</label>
+              <input id="wrReceipt" type="file" accept="image/*" />
+              <div class="upload-meta" id="wrReceiptMeta">Maks. sisi 1440px, kualitas 0.82 agar nominal tetap jelas.</div>
+              <img id="wrReceiptPreview" class="upload-preview" alt="Preview struk pembayaran Wear" />
+            </div>
             <button type="submit" class="btn btn-primary" id="wrSubmitBtn" style="width: 100%;">
               Checkout &amp; Buat Kode Pesanan
             </button>
@@ -699,9 +556,10 @@
           <div class="result-box" id="wrResult">
             <p class="result-code" id="wrResultCode">WR-2026-0000</p>
             <p class="result-meta" id="wrResultMeta">Total: Rp 0</p>
-            <a id="wrWaLink" class="btn btn-dark" href="#" target="_blank" rel="noopener" style="width: 100%;">
-              Konfirmasi Pesanan via WA
-            </a>
+            <div class="cta-row">
+              <button type="button" class="btn btn-soft" onclick="saveReceiptPng('wr')" style="flex: 1 1 160px;">Simpan Struk (PNG)</button>
+              <a id="wrWaLink" class="btn btn-dark" href="#" target="_blank" rel="noopener" style="flex: 1 1 180px;">Konfirmasi Pesanan via WA</a>
+            </div>
           </div>
         </div>
       </section>
@@ -715,11 +573,10 @@
 
   <div class="toast" id="toast">Tersalin!</div>
 
-  <!-- Firebase SDK (Tetap Utuh) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 
-  <!-- GSAP + ScrollTrigger + Lottie (Ringan) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" defer></script>
@@ -736,15 +593,19 @@
 
     firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
+    const storage = firebase.storage ? firebase.storage() : null;
 
     let adminWa = "6289517925486";
+    const compressedFiles = { bnsPhoto: null, bnsReceipt: null, wrReceipt: null };
+    const lastReceipts = { bns: null, wr: null };
 
     const rupiah = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+    const fmtSize = (bytes) => (bytes / 1024).toFixed(0) + " KB";
     const showToast = (msg) => {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2000);
+      setTimeout(() => t.classList.remove("show"), 2200);
     };
 
     function updateWaTop() {
@@ -754,7 +615,6 @@
     }
     updateWaTop();
 
-    // Sinkron pengaturan situs dari Firestore (settings/siteConfig)
     db.collection("settings").doc("siteConfig").onSnapshot((doc) => {
       if (!doc.exists) return;
       const d = doc.data();
@@ -766,7 +626,6 @@
       if (d.wa) { adminWa = d.wa; updateWaTop(); }
     }, () => {});
 
-    // Horizontal Slide Navigation
     const deck = document.getElementById("deck");
     const pills = document.querySelectorAll(".nav-pill");
 
@@ -791,13 +650,127 @@
     }
 
     function selectProduct(name, price) {
-      const sel = document.getElementById("wrProduct");
-      sel.value = name + "|" + price;
+      document.getElementById("wrProduct").value = name + "|" + price;
       document.getElementById("wrName").focus();
       showToast(name + " dipilih");
     }
 
-    // Submit Pendaftaran Binsik -> registrations_bns
+    // Kompresi otomatis tetap HD (anti-lag, hanya jalan saat file dipilih)
+    async function compressImageHD(file, { maxSide = 1200, quality = 0.84, minSkipBytes = 350 * 1024 } = {}) {
+      if (!file || !file.type.startsWith("image/")) return file;
+      if (file.size <= minSkipBytes) return file;
+
+      const bitmap = await createImageBitmap(file);
+      const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+      const targetW = Math.round(bitmap.width * scale);
+      const targetH = Math.round(bitmap.height * scale);
+
+      const canvas = document.createElement("canvas");
+      canvas.width = targetW;
+      canvas.height = targetH;
+
+      const ctx = canvas.getContext("2d", { alpha: false });
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(bitmap, 0, 0, targetW, targetH);
+      bitmap.close();
+
+      const outType = "image/jpeg";
+      const blob = await new Promise((resolve) => canvas.toBlob((b) => resolve(b || file), outType, quality));
+      if (blob.size >= file.size) return file;
+
+      const cleanName = file.name.replace(/\.[^.]+$/, "") + ".jpg";
+      return new File([blob], cleanName, { type: outType, lastModified: Date.now() });
+    }
+
+    function bindImageInput(inputId, key, opts, metaId, previewId) {
+      const input = document.getElementById(inputId);
+      const meta = document.getElementById(metaId);
+      const preview = document.getElementById(previewId);
+
+      input.addEventListener("change", async () => {
+        const file = input.files && input.files[0];
+        if (!file) {
+          compressedFiles[key] = null;
+          preview.classList.remove("show");
+          return;
+        }
+        meta.textContent = "Mengompresi HD...";
+        const compressed = await compressImageHD(file, opts);
+        compressedFiles[key] = compressed;
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          preview.src = reader.result;
+          preview.classList.add("show");
+        };
+        reader.readAsDataURL(compressed);
+
+        meta.textContent = `Siap: ${fmtSize(file.size)} -> ${fmtSize(compressed.size)} (${compressed.name})`;
+      });
+    }
+
+    bindImageInput("bnsPhoto", "bnsPhoto", { maxSide: 1200, quality: 0.84 }, "bnsPhotoMeta", "bnsPhotoPreview");
+    bindImageInput("bnsReceipt", "bnsReceipt", { maxSide: 1440, quality: 0.82 }, "bnsReceiptMeta", "bnsReceiptPreview");
+    bindImageInput("wrReceipt", "wrReceipt", { maxSide: 1440, quality: 0.82 }, "wrReceiptMeta", "wrReceiptPreview");
+
+    async function tryUploadStorage(path, file) {
+      if (!storage || !file) return { url: "", status: "Belum diunggah (lampirkan di WA)" };
+      try {
+        const ref = storage.ref().child(path);
+        await ref.put(file, { contentType: file.type || "image/jpeg" });
+        const url = await ref.getDownloadURL();
+        return { url, status: "Terunggah (HD Terkompresi)" };
+      } catch (_) {
+        return { url: "", status: "Siap kirim via WA (Storage belum aktif)" };
+      }
+    }
+
+    function saveReceiptPng(kind) {
+      const data = lastReceipts[kind];
+      if (!data) return showToast("Buat kode dulu ya");
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 720;
+      canvas.height = 460;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#faf8f4";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#161618";
+      ctx.fillRect(0, 0, canvas.width, 96);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 28px Jost, sans-serif";
+      ctx.fillText("PRAKARSA SPORTS · BUKTI RESMI", 36, 56);
+
+      ctx.fillStyle = "#ea580c";
+      ctx.font = "800 32px Jost, sans-serif";
+      ctx.fillText(data.code, 36, 152);
+
+      ctx.fillStyle = "#161618";
+      ctx.font = "600 20px Poppins, sans-serif";
+      ctx.fillText("Nama: " + data.name, 36, 205);
+      ctx.fillText("Item: " + data.item, 36, 245);
+      ctx.fillText("Status: " + data.status, 36, 285);
+
+      ctx.fillStyle = "#c2410c";
+      ctx.font = "700 30px Jost, sans-serif";
+      ctx.fillText("Total: " + rupiah(data.amount), 36, 345);
+
+      ctx.fillStyle = "#66666e";
+      ctx.font = "600 14px Montserrat, sans-serif";
+      ctx.fillText("PRAKARSA WEAR · OFFICIAL · SEABANK 901401530329", 36, 415);
+
+      const link = document.createElement("a");
+      link.download = data.code + ".png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("Struk PNG tersimpan!");
+    }
+
+    // Submit Pendaftaran Binsik -> registrations_bns (field lama tetap aman)
     document.getElementById("bnsForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("bnsSubmitBtn");
@@ -814,6 +787,9 @@
         const amount = Number(pkgPriceStr);
         const code = "BNS-2026-" + Math.floor(1000 + Math.random() * 9000);
 
+        const photoRes = await tryUploadStorage(`uploads/bns/${code}-formal.jpg`, compressedFiles.bnsPhoto);
+        const receiptRes = await tryUploadStorage(`uploads/bns/${code}-struk.jpg`, compressedFiles.bnsReceipt);
+
         await db.collection("registrations_bns").doc(code).set({
           code,
           name,
@@ -822,19 +798,29 @@
           target,
           packageName: pkgLabel + " (" + rupiah(amount) + ") (" + session + ")",
           amount,
-          status: "Menunggu Verifikasi",
+          status: receiptRes.url ? "Menunggu Verifikasi Bukti" : "Menunggu Verifikasi",
+          photoUrl: photoRes.url,
+          photoStatus: photoRes.status,
+          receiptUrl: receiptRes.url,
+          receiptStatus: receiptRes.status,
           createdAt: Date.now()
         });
 
+        lastReceipts.bns = { code, name, item: `${pkgLabel} (${session})`, amount, status: "Terdaftar" };
+
         const cleanWa = adminWa.replace(/\D/g, "").replace(/^0/, "62");
-        const msg = `Halo Admin Prakarsa Sports, saya sudah daftar Binsik:\n\nKode: ${code}\nNama: ${name}\nNo WA: ${phone}\nAsal: ${school}\nTarget: ${target}\nPaket: ${pkgLabel} (${session})\nTotal: ${rupiah(amount)}`;
+        const msg = `Halo Admin Prakarsa Sports, saya sudah daftar Binsik:\n\nKode: ${code}\nNama: ${name}\nNo WA: ${phone}\nAsal: ${school}\nTarget: ${target}\nPaket: ${pkgLabel} (${session})\nTotal: ${rupiah(amount)}\nFoto Formal: ${photoRes.url || photoRes.status}\nStruk Bayar: ${receiptRes.url || receiptRes.status}`;
 
         document.getElementById("bnsResultCode").textContent = "Kode Terdaftar: " + code;
-        document.getElementById("bnsResultMeta").textContent = "Total: " + rupiah(amount);
+        document.getElementById("bnsResultMeta").textContent = `Total: ${rupiah(amount)} · Foto: ${photoRes.status} · Struk: ${receiptRes.status}`;
         document.getElementById("bnsWaLink").href = "https://wa.me/" + cleanWa + "?text=" + encodeURIComponent(msg);
         document.getElementById("bnsResult").classList.add("show");
         showToast("Pendaftaran tersimpan!");
         e.target.reset();
+        compressedFiles.bnsPhoto = null;
+        compressedFiles.bnsReceipt = null;
+        document.getElementById("bnsPhotoPreview").classList.remove("show");
+        document.getElementById("bnsReceiptPreview").classList.remove("show");
       } catch (err) {
         alert("Gagal menyimpan pendaftaran: " + err.message);
       } finally {
@@ -843,7 +829,7 @@
       }
     });
 
-    // Submit Checkout Prakarsa Wear -> orders_wr
+    // Submit Checkout Prakarsa Wear -> orders_wr (field lama tetap aman)
     document.getElementById("wrForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("wrSubmitBtn");
@@ -860,6 +846,8 @@
         const amount = Number(priceStr) * qty;
         const code = "WR-2026-" + Math.floor(1000 + Math.random() * 9000);
 
+        const receiptRes = await tryUploadStorage(`uploads/wr/${code}-struk.jpg`, compressedFiles.wrReceipt);
+
         await db.collection("orders_wr").doc(code).set({
           code,
           name,
@@ -869,19 +857,25 @@
           qty,
           address,
           amount,
-          status: "Menunggu Pembayaran",
+          status: receiptRes.url ? "Menunggu Verifikasi Bukti" : "Menunggu Pembayaran",
+          receiptUrl: receiptRes.url,
+          receiptStatus: receiptRes.status,
           createdAt: Date.now()
         });
 
+        lastReceipts.wr = { code, name, item: `${productName} (${size} x ${qty})`, amount, status: "Pesanan Tercatat" };
+
         const cleanWa = adminWa.replace(/\D/g, "").replace(/^0/, "62");
-        const msg = `Halo Admin Prakarsa Wear, saya mau konfirmasi pesanan:\n\nKode: ${code}\nNama: ${name}\nProduk: ${productName}\nUkuran: ${size} x ${qty}\nAlamat: ${address}\nTotal: ${rupiah(amount)}`;
+        const msg = `Halo Admin Prakarsa Wear, saya mau konfirmasi pesanan:\n\nKode: ${code}\nNama: ${name}\nProduk: ${productName}\nUkuran: ${size} x ${qty}\nAlamat: ${address}\nTotal: ${rupiah(amount)}\nStruk Bayar: ${receiptRes.url || receiptRes.status}`;
 
         document.getElementById("wrResultCode").textContent = "Kode Pesanan: " + code;
-        document.getElementById("wrResultMeta").textContent = "Total: " + rupiah(amount);
+        document.getElementById("wrResultMeta").textContent = `Total: ${rupiah(amount)} · Struk: ${receiptRes.status}`;
         document.getElementById("wrWaLink").href = "https://wa.me/" + cleanWa + "?text=" + encodeURIComponent(msg);
         document.getElementById("wrResult").classList.add("show");
         showToast("Pesanan tersimpan!");
         e.target.reset();
+        compressedFiles.wrReceipt = null;
+        document.getElementById("wrReceiptPreview").classList.remove("show");
       } catch (err) {
         alert("Gagal menyimpan pesanan: " + err.message);
       } finally {
@@ -890,47 +884,26 @@
       }
     });
 
-    // Inisialisasi GSAP + ScrollTrigger + Lottie setelah library selesai dimuat
     window.addEventListener("load", () => {
       if (window.gsap && window.ScrollTrigger) {
         gsap.registerPlugin(ScrollTrigger);
-
-        // Split kata ringan untuk judul
         document.querySelectorAll(".js-word-reveal").forEach((el) => {
           const text = el.textContent.trim();
           if (!text) return;
           el.innerHTML = text.split(/\s+/).map(w => `<span class="split-word">${w}</span>`).join(" ");
           gsap.from(el.querySelectorAll(".split-word"), {
-            y: 16,
-            opacity: 0,
-            duration: 0.45,
-            stagger: 0.04,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 92%",
-              once: true
-            }
+            y: 16, opacity: 0, duration: 0.45, stagger: 0.04, ease: "power2.out",
+            scrollTrigger: { trigger: el, start: "top 92%", once: true }
           });
         });
-
-        // Scroll reveal kartu
         document.querySelectorAll(".js-reveal").forEach((card) => {
           gsap.from(card, {
-            y: 18,
-            opacity: 0,
-            duration: 0.5,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: card,
-              start: "top 92%",
-              once: true
-            }
+            y: 18, opacity: 0, duration: 0.5, ease: "power2.out",
+            scrollTrigger: { trigger: card, start: "top 92%", once: true }
           });
         });
       }
 
-      // Lottie ringan (1 titik, loop pelan)
       if (window.lottie) {
         const anim = lottie.loadAnimation({
           container: document.getElementById("lottieFeature"),
